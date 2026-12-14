@@ -57,7 +57,7 @@ main{max-width:1240px;margin:auto;padding:16px 20px 48px;display:grid;grid-templ
 .slot::before{content:"";display:block;height:10px;border-radius:6px;background:#000a}
 .paper{overflow:hidden}
 .tk{background:#fbfbf7;color:#111;font:15px/1.3 var(--mono);padding:18px 12px 28px;box-shadow:0 18px 40px #0005;white-space:pre;overflow-x:auto}
-.tk .b{font-weight:700}.tk .h{font-weight:700;font-size:1.45em;line-height:1.15}
+.tk .b{font-weight:700}.tk .x2{font-weight:700;font-size:2em;line-height:1.05}.tk .gap{height:.6em}
 .tk .c{text-align:center}
 .feed{animation:feed .9s steps(14) both}
 @keyframes feed{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0);transform:none}}
@@ -120,7 +120,7 @@ li button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;flex:no
         <select id="cp"><option value="860">PC860 português</option><option value="850">PC850 multilíngue</option><option value="0">Sem acentos</option></select></div>
     </div>
     <label for="title">Cabeçalho</label><input id="title" value="sorteio poético">
-    <label for="foot">Rodapé</label><input id="foot" value="leve este papel com você">
+    <label for="foot">Rodapé</label><input id="foot" value="essa é uma iniciativa poética de @lennonpepper">
     <label class="chk"><input type="checkbox" id="auto"> Imprimir sozinho ao terminar o quiz</label>
     <label class="chk"><input type="checkbox" id="norep" checked> Evitar repetir textos</label>
     <div class="row" style="justify-content:flex-start;margin-top:14px">
@@ -198,7 +198,8 @@ const BASE=[
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let mine=store.get("sp-mine",[]),count=store.get("sp-count",0),recent=store.get("sp-recent",[]);
-const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"leve este papel com você",auto:false,norep:true,mode:"quiz"},store.get("sp-cfg",{}));
+const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"essa é uma iniciativa poética de @lennonpepper",auto:false,norep:true,mode:"quiz"},store.get("sp-cfg",{}));
+if(cfg.foot==="leve este papel com você")cfg.foot="essa é uma iniciativa poética de @lennonpepper";
 let cur=null,num=0,answers=[],qi=0,filter="all",bleCh=null;
 let LIB=BASE,libSrc="embutido";
 const all=()=>LIB.concat(mine.map(x=>Object.assign({k:"Meus"},x,{mine:true})));
@@ -209,12 +210,14 @@ function wrap(txt,W,ind=""){const out=[];for(const para of txt.split("\n")){if(!
 function ticket(){
   const C=+cfg.cols,it=cur,L=[];const add=(t,s="",c=false)=>L.push({t,s,c});
   const d=new Date(),date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
-  if(cfg.title)wrap(cfg.title,C).forEach(t=>add(t,"b",true));
+  const H=Math.floor(C/2);
+  if(cfg.title)wrap(cfg.title,H).forEach(t=>add(t,"x2",true));
+  add("");
   add(`nº ${String(num).padStart(4,"0")} · ${date}`,"",true);
   add("-".repeat(C));add("");
   wrap(it.t,C,"  ").forEach(t=>add(t));
   add("");add("-".repeat(C));
-  wrap(it.a,C).forEach(t=>add(t,"h"));
+  wrap(it.a,H).forEach(t=>add(t,"x2"));
   if(it.y)add(it.y);
   if(it.o)wrap(it.o,C).forEach(t=>add(t));
   if(it.b){add("");wrap(it.b,C).forEach(t=>add(t))}
@@ -245,7 +248,7 @@ function escpos(L,cp){
   for(const l of L){
     b.push(0x1B,0x61,l.c?1:0);
     b.push(0x1B,0x45,l.s?1:0);
-    b.push(0x1D,0x21,l.s=="h"?0x01:0x00);
+    b.push(0x1D,0x21,l.s=="x2"?0x11:0x00);
     b.push(...enc(l.t,cp),0x0A);
   }
   b.push(0x1B,0x45,0,0x1D,0x21,0,0x1B,0x61,0,0x1B,0x64,4);
