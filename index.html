@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sorteio poético</title>
+<meta name="claude:search" content="Máquina de poemas para intervenção poética: a pessoa responde um quiz curto sobre si ou sorteia direto, recebe um trecho de literatura em domínio público com uma nota breve sobre quem escreveu, e o app imprime como texto numa impressora térmica de cupom de 58 mm via RawBT ou Bluetooth. Tem acervo de autoras e autores brasileiros, poesia portuguesa e haikais japoneses, e permite adicionar textos. Visual de cupom fiscal sobre fundo azul-cobalto; funciona offline instalado no celular.">
+<meta name="theme-color" content="#2337c6">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#2337c6,#121a52);--ink:#fff;--soft:light-dark(#cdd4ff,#aab4ee);--acc:#ffd23f;--panel:light-dark(#1b2ca3,#0c1340);--serif:Georgia,"Times New Roman",serif;--mono:"Courier New",Courier,monospace}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;overflow-x:clip}
+button,input,select,textarea{font:inherit;font-size:16px}
+button{min-height:44px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);padding:0 18px;cursor:pointer;font-weight:600}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{max-width:1240px;margin:auto;padding:24px 20px 4px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:space-between}
+h1{font:400 clamp(34px,6vw,52px)/1.05 var(--serif);margin:0}
+header p{margin:6px 0 0;color:var(--soft);max-width:56ch}
+.seg{display:flex;border:2px solid var(--ink);border-radius:999px;padding:3px;gap:3px}
+.seg button{border:0;min-height:40px}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<header>
+  <div>
+    <h1>Sorteio poético</h1>
+    <p>Responda quatro perguntas ou sorteie direto. A máquina devolve um trecho curto e duas linhas sobre quem o escreveu, impresso como texto no rolo térmico.</p>
+  </div>
+  <div class="seg" role="group" aria-label="Modo">
+    <button id="m-quiz" aria-pressed="true">Com quiz</button>
+    <button id="m-direto" aria-pressed="false">Sorteio direto</button>
+  </div>
+</header>
+
+<style>
+main{max-width:1240px;margin:auto;padding:16px 20px 48px;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:40px;align-items:start}
+@media(max-width:860px){main{grid-template-columns:minmax(0,1fr)}}
+.stage{display:flex;flex-direction:column;align-items:center;gap:18px}
+.quiz{width:min(100%,520px);background:var(--panel);border-radius:20px;padding:22px}
+.quiz .step{color:var(--soft);font-size:14px;margin:0}
+.quiz h2{font:400 clamp(24px,4vw,32px)/1.15 var(--serif);margin:6px 0 16px}
+.opts{display:grid;gap:10px}
+.opts button{border-radius:14px;text-align:left;min-height:56px;padding:10px 18px;font-weight:500;border-width:1px;border-color:#fff6}
+.opts button:hover{background:#fff1;border-color:var(--ink)}
+.dots{display:flex;gap:6px;margin-top:16px}
+.dots i{flex:1;height:4px;border-radius:2px;background:#fff3}
+.dots i.on{background:var(--acc)}
+.slot{width:min(100%,380px);background:#0006;border-radius:14px 14px 0 0;padding:10px 10px 0}
+.slot::before{content:"";display:block;height:10px;border-radius:6px;background:#000a}
+.paper{overflow:hidden}
+.tk{background:#fbfbf7;color:#111;font:15px/1.3 var(--mono);padding:18px 12px 28px;box-shadow:0 18px 40px #0005;white-space:pre;overflow-x:auto}
+.tk .b{font-weight:700}.tk .h{font-weight:700;font-size:1.45em;line-height:1.15}
+.tk .c{text-align:center}
+.feed{animation:feed .9s steps(14) both}
+@keyframes feed{from{clip-path:inset(0 0 100% 0);transform:translateY(-30px)}to{clip-path:inset(0);transform:none}}
+.big{background:var(--acc);border-color:var(--acc);color:#111;font-size:19px;min-height:56px;padding:0 34px}
+.row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.hint{color:var(--soft);font-size:14px;text-align:center;max-width:46ch;margin:0}
+[hidden]{display:none!important}
+</style>
+<main>
+<section class="stage" aria-label="Máquina">
+  <div class="quiz" id="quiz" aria-live="polite">
+    <p class="step" id="q-step"></p>
+    <h2 id="q-text"></h2>
+    <div class="opts" id="q-opts"></div>
+    <div class="dots" id="q-dots"></div>
+  </div>
+  <button class="big" id="go" hidden>Sortear</button>
+  <div class="slot" id="slot" hidden><div class="paper"><div class="tk" id="tk" aria-label="Bilhete"></div></div></div>
+  <div class="row" id="acts" hidden>
+    <button class="big" id="print">Imprimir</button>
+    <button id="next">Próxima pessoa</button>
+  </div>
+  <p class="hint" id="hint"></p>
+</section>
+
+<style>
+.side{display:grid;gap:22px}
+.box{background:var(--panel);border-radius:16px;padding:18px 20px}
+.box h2{font:400 22px/1.2 var(--serif);margin:0 0 10px}
+label{display:block;font-size:14px;color:var(--soft);margin:10px 0 4px}
+select,input,textarea{width:100%;border-radius:10px;border:1px solid #fff4;background:#0003;color:var(--ink);padding:10px 12px}
+select option{color:#111}
+textarea{min-height:110px;resize:vertical}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:12px}
+.chk input{width:22px;height:22px;flex:none}
+ul{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
+li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #fff2;font-size:15px}
+li small{color:var(--soft)}
+li em{color:var(--acc);font-style:normal;font-size:13px}
+li button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;flex:none}
+.note{font-size:13px;color:var(--soft);margin:8px 0 0}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:8px}
+.filters button{min-height:36px;font-size:14px;border-width:1px;padding:0 12px}
+.filters button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+</style>
+<aside class="side">
+  <div class="box">
+    <h2>Impressora</h2>
+    <label for="via">Como imprimir</label>
+    <select id="via">
+      <option value="esc">RawBT ou AndroidRawBT · texto ESC/POS</option>
+      <option value="txt">RawBT · texto simples</option>
+      <option value="ble">Bluetooth direto pelo Chrome (BLE)</option>
+    </select>
+    <div class="two">
+      <div><label for="cols">Colunas</label>
+        <select id="cols"><option value="32">58 mm · 32</option><option value="42">58 mm fonte pequena · 42</option><option value="48">80 mm · 48</option></select></div>
+      <div><label for="cp">Acentos</label>
+        <select id="cp"><option value="860">PC860 português</option><option value="850">PC850 multilíngue</option><option value="0">Sem acentos</option></select></div>
+    </div>
+    <label for="title">Cabeçalho</label><input id="title" value="sorteio poético">
+    <label for="foot">Rodapé</label><input id="foot" value="leve este papel com você">
+    <label class="chk"><input type="checkbox" id="auto"> Imprimir sozinho ao terminar o quiz</label>
+    <label class="chk"><input type="checkbox" id="norep" checked> Evitar repetir textos</label>
+    <div class="row" style="justify-content:flex-start;margin-top:14px">
+      <button id="test">Teste de acentos</button>
+      <button id="ble" hidden>Conectar Bluetooth</button>
+    </div>
+    <p class="note" id="pnote"></p>
+  </div>
+
+  <div class="box">
+    <h2>Acervo</h2>
+    <div class="filters" id="filters"></div>
+    <ul id="list"></ul>
+    <p class="note" id="libinfo"></p>
+    <label for="imp">Importar planilha (.csv) para este celular</label>
+    <input id="imp" type="file" accept=".csv,text/csv,text/plain">
+    <div class="row" style="justify-content:flex-start;margin-top:12px"><button id="clear">Apagar meus textos</button></div>
+    <p class="note">Colunas: texto, autor, anos, obra, nota, temas, grupo, conferir. Obras em domínio público no Brasil: de quem morreu até 1955. Itens com <em>conferir</em> precisam ser checados numa edição antes de imprimir.</p>
+  </div>
+
+  <div class="box">
+    <h2>Adicionar texto</h2>
+    <form id="add">
+      <label for="a-t">Trecho</label><textarea id="a-t" required placeholder="Quebras de linha são mantidas no bilhete"></textarea>
+      <div class="two">
+        <div><label for="a-a">Autor ou autora</label><input id="a-a" required></div>
+        <div><label for="a-y">Anos de vida</label><input id="a-y" placeholder="1900–1950"></div>
+      </div>
+      <label for="a-o">Obra e ano</label><input id="a-o">
+      <label for="a-b">Nota curta sobre quem escreveu</label><textarea id="a-b" style="min-height:70px"></textarea>
+      <label for="a-g">Temas para o quiz</label>
+      <select id="a-g" multiple size="4"></select>
+      <p class="note">Segure Ctrl (ou toque em vários no celular) para escolher mais de um tema.</p>
+      <div class="row" style="justify-content:flex-start;margin-top:14px"><button type="submit">Adicionar ao acervo</button></div>
+    </form>
+  </div>
+</aside>
+</main>
+
+<script>
+{
+const TAGS={mar:"mar",noite:"noite",cidade:"cidade",natureza:"natureza",saudade:"saudade",revolta:"revolta",amor:"amor",pergunta:"pergunta",rir:"riso",silencio:"silêncio",mudar:"mudança",sonhar:"sonho",vento:"vento",pedra:"pedra",janela:"janela",orvalho:"orvalho"};
+const QUIZ=[
+ {q:"Onde você queria estar agora?",o:[["À beira do mar","mar",["mar","saudade"]],["Debaixo de um céu de estrelas","estrelas",["noite","sonhar"]],["No meio da cidade","cidade",["cidade","rir"]],["Num quintal cheio de plantas","quintal",["natureza","silencio"]]]},
+ {q:"O que você anda carregando?",o:[["Saudade de um lugar ou de alguém","saudade",["saudade"]],["Uma raiva justa","raiva justa",["revolta"]],["Um amor","amor",["amor"]],["Uma pergunta sem resposta","pergunta",["pergunta"]]]},
+ {q:"Hoje você queria…",o:[["Rir de tudo","rir",["rir"]],["Ficar em silêncio","silêncio",["silencio"]],["Mudar o mundo","mudar o mundo",["revolta","mudar"]],["Sonhar acordado ou acordada","sonhar",["sonhar"]]]},
+ {q:"Escolha uma palavra.",o:[["Vento","vento",["vento","sonhar"]],["Pedra","pedra",["pedra","pergunta"]],["Janela","janela",["janela","noite"]],["Orvalho","orvalho",["orvalho","natureza"]]]}
+];
+const MA="Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";
+const AU="Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";
+const BASE=[
+{id:"gd",k:"Brasileiros",g:["saudade","natureza"],t:"Minha terra tem palmeiras,\nOnde canta o Sabiá;\nAs aves, que aqui gorjeiam,\nNão gorjeiam como lá.",a:"Gonçalves Dias",y:"1823–1864",o:"Canção do Exílio, 1843",b:"Maranhense. Escreveu o poema estudando em Coimbra, com saudade de casa. Morreu num naufrágio quase à vista da costa do Maranhão."},
+{id:"aa",k:"Brasileiros",g:["pergunta","revolta","pedra","noite"],t:"Vês! Ninguém assistiu ao formidável\nEnterro de tua última quimera.\nSomente a Ingratidão — esta pantera —\nFoi tua companheira inseparável!",a:"Augusto dos Anjos",y:"1884–1914",o:"Versos Íntimos, em Eu, 1912",b:"Paraibano. Publicou um só livro, misturando vocabulário científico e angústia. Morreu aos 30 anos, em Leopoldina (MG)."},
+{id:"ob",k:"Brasileiros",g:["noite","sonhar","janela","amor"],t:"\"Ora (direis) ouvir estrelas! Certo\nPerdeste o senso!\" E eu vos direi, no entanto,\nQue, para ouvi-las, muita vez desperto\nE abro as janelas, pálido de espanto...",a:"Olavo Bilac",y:"1865–1918",o:"Via Láctea, XIII, 1888",b:"Carioca, parnasiano, eleito \"príncipe dos poetas\". Jornalista e autor da letra do Hino à Bandeira."},
+{id:"ma1",k:"Brasileiros",g:["rir","pergunta","pedra"],t:"Ao verme que primeiro roeu as frias carnes do meu cadáver dedico como saudosa lembrança estas memórias póstumas.",a:"Machado de Assis",y:"1839–1908",o:"Memórias Póstumas de Brás Cubas, 1881",b:MA},
+{id:"ma2",k:"Brasileiros",g:["rir","revolta","cidade"],t:"Ao vencido, ódio ou compaixão; ao vencedor, as batatas.",a:"Machado de Assis",y:"1839–1908",o:"Quincas Borba, 1891",b:MA},
+{id:"cs",k:"Brasileiros",g:["noite","sonhar","silencio","vento"],t:"Ó Formas alvas, brancas, Formas claras\nDe luares, de neves, de neblinas!\nÓ Formas vagas, fluidas, cristalinas...\nIncensos dos turíbulos das aras...",a:"Cruz e Sousa",y:"1861–1898",o:"Antífona, em Broquéis, 1893",b:"Catarinense, filho de pais escravizados. Chamado de \"Cisne Negro\", é o grande nome do simbolismo no Brasil."},
+{id:"ca",k:"Brasileiros",g:["mar","noite","revolta","mudar"],t:"'Stamos em pleno mar... Doudo no espaço\nBrinca o luar — dourada borboleta;\nE as vagas após ele correm... cansam\nComo turba de infantes inquieta.",a:"Castro Alves",y:"1847–1871",o:"O Navio Negreiro, 1869",b:"Baiano, conhecido como \"poeta dos escravos\" pela poesia abolicionista. Morreu aos 24 anos."},
+{id:"az",k:"Brasileiros",g:["saudade","amor","pergunta"],t:"Se eu morresse amanhã, viria ao menos\nFechar meus olhos minha triste irmã;\nMinha mãe de saudades morreria\nSe eu morresse amanhã!",a:"Álvares de Azevedo",y:"1831–1852",o:"Se eu morresse amanhã, 1853",b:"Paulista, ultrarromântico, estudante de Direito. Morreu aos 20 anos; quase toda a obra saiu depois."},
+{id:"rp",k:"Brasileiros",g:["cidade","mudar","pedra"],t:"\"Vais encontrar o mundo\", disse-me meu pai, à porta do Ateneu. \"Coragem para a luta.\"",a:"Raul Pompeia",y:"1863–1895",o:"O Ateneu, 1888",b:"Fluminense, abolicionista e republicano. Desenhava as próprias ilustrações."},
+{id:"mf",k:"Brasileiras",g:["amor","revolta","mar"],t:"Minha afeição era pura.\nNão era engano, cordura,\nNão era afeto mentido;\nSe ela assim te não cativa,\nEsquece-a, que sou altiva,\nEsquece-a, sim — fementido.",a:"Maria Firmina dos Reis",y:"1822–1917",o:"Cantos à beira-mar, 1871",b:"Maranhense, mulher negra, professora e musicista. Seu romance Úrsula (1859) é um dos primeiros escritos por uma mulher no Brasil e denuncia a escravidão."},
+{id:"au1",k:"Brasileiras",g:["vento","sonhar","silencio"],t:"Não vês? Minh'alma é como a pena branca\nQue o vento amigo da poeira arranca",a:"Auta de Souza",y:"1876–1901",o:"Horto, 1900",b:AU},
+{id:"au2",k:"Brasileiras",g:["saudade","amor","natureza"],t:"Minh'alma vai cantar, alma sagrada!\nRaio de sol dos meus primeiros dias...\nGota de luz das regiões sombrias",a:"Auta de Souza",y:"1876–1901",o:"Horto, 1900 (poema à avó, Dindinha)",b:AU},
+{id:"au3",k:"Brasileiras",g:["amor","silencio","saudade"],t:"Longe da mágoa, enfim no céu repousa\nQuem sofreu muito e quem amou demais.",a:"Auta de Souza",y:"1876–1901",o:"versos gravados em seu túmulo",b:AU},
+{id:"fj",k:"Brasileiras",c:1,g:["pedra","silencio","pergunta"],t:"Musa! um gesto sequer de dor ou de sincero\nLuto jamais te afeie o cândido semblante!",a:"Francisca Júlia",y:"1871–1920",o:"Musa Impassível, em Mármores, 1895",b:"Paulista, principal voz feminina do parnasianismo. Começou a publicar adolescente; houve quem duvidasse que uma mulher escrevesse aqueles versos. Brecheret esculpiu a Musa Impassível para o seu túmulo."},
+{id:"fe",k:"Portugal",g:["pergunta","sonhar","saudade"],t:"Eu sou a que no mundo anda perdida,\nEu sou a que na vida não tem norte,\nSou a irmã do Sonho, e desta sorte\nSou a crucificada... a dolorida...",a:"Florbela Espanca",y:"1894–1930",o:"Eu, em Livro de Mágoas, 1919",b:"Portuguesa de Vila Viçosa, uma das primeiras mulheres a cursar Direito em Lisboa. Escreveu sonetos sobre desejo e solidão sem pedir licença."},
+{id:"h1",k:"Haicais",g:["silencio","natureza","orvalho"],t:"O velho tanque —\numa rã mergulha:\nbarulho de água.",a:"Matsuo Bashō",y:"1644–1694",o:"haicai de 1686, tradução livre",b:"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia."},
+{id:"h2",k:"Haicais",g:["natureza","saudade","mudar"],t:"Capim de verão —\ntudo o que resta\ndos sonhos dos guerreiros.",a:"Matsuo Bashō",y:"1644–1694",o:"Trilha estreita ao confim, 1689, tradução livre",b:"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia."},
+{id:"h3",k:"Haicais",g:["rir","mudar","natureza"],t:"Caracol,\nsobe devagar, devagar,\no monte Fuji!",a:"Kobayashi Issa",y:"1763–1828",o:"haicai, tradução livre",b:"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos."},
+{id:"h4",k:"Haicais",g:["orvalho","saudade","pergunta"],t:"Mundo de orvalho —\né um mundo de orvalho,\ne no entanto, e no entanto...",a:"Kobayashi Issa",y:"1763–1828",o:"escrito após a morte da filha, 1819, tradução livre",b:"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos."},
+{id:"h5",k:"Haicais",g:["natureza","noite","silencio"],t:"Flores de colza —\na lua a leste,\no sol a oeste.",a:"Yosa Buson",y:"1716–1784",o:"haicai, tradução livre",b:"Poeta e pintor. Seus haicais parecem pinturas: cor, luz e espaço em poucas sílabas."},
+{id:"h6",k:"Haicais",g:["natureza","orvalho","rir","amor"],t:"A ipomeia\nprendeu o balde do poço —\npeço água emprestada.",a:"Fukuda Chiyo-ni",y:"1703–1775",o:"haicai, tradução livre",b:"Poeta de Kaga, uma das grandes mulheres do haicai. Escrevia desde menina e mais tarde se fez monja budista."}
+];
+
+const $=s=>document.querySelector(s);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
+let mine=store.get("sp-mine",[]),count=store.get("sp-count",0),recent=store.get("sp-recent",[]);
+const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"leve este papel com você",auto:false,norep:true,mode:"quiz"},store.get("sp-cfg",{}));
+let cur=null,num=0,answers=[],qi=0,filter="all",bleCh=null;
+let LIB=BASE,libSrc="embutido";
+const all=()=>LIB.concat(mine.map(x=>Object.assign({k:"Meus"},x,{mine:true})));
+const inFrame=(()=>{try{return window.top!==window}catch{return true}})();
+
+// ---------- layout do bilhete: linhas com estilo ----------
+function wrap(txt,W,ind=""){const out=[];for(const para of txt.split("\n")){if(!para.trim()){out.push("");continue}let line="",first=true;for(const w of para.split(/\s+/)){const t=line?line+" "+w:w;if(t.length>W&&line){out.push(line);line=ind+w;first=false}else line=t}out.push(line)}return out}
+function ticket(){
+  const C=+cfg.cols,it=cur,L=[];const add=(t,s="",c=false)=>L.push({t,s,c});
+  const d=new Date(),date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
+  if(cfg.title)wrap(cfg.title,C).forEach(t=>add(t,"b",true));
+  add(`nº ${String(num).padStart(4,"0")} · ${date}`,"",true);
+  add("-".repeat(C));add("");
+  wrap(it.t,C,"  ").forEach(t=>add(t));
+  add("");add("-".repeat(C));
+  wrap(it.a,C).forEach(t=>add(t,"h"));
+  if(it.y)add(it.y);
+  if(it.o)wrap(it.o,C).forEach(t=>add(t));
+  if(it.b){add("");wrap(it.b,C).forEach(t=>add(t))}
+  add("-".repeat(C));
+  if(answers.length&&cfg.mode=="quiz")wrap("você: "+answers.map(a=>a[1]).join(" · "),C).forEach(t=>add(t,"",true));
+  if(cfg.foot)wrap(cfg.foot,C).forEach(t=>add(t,"",true));
+  return L;
+}
+function show(anim){
+  const L=ticket(),C=+cfg.cols,tk=$("#tk");
+  tk.style.width=`calc(${C}ch + 24px)`;tk.style.margin="auto";
+  tk.innerHTML="";
+  for(const l of L){const e=document.createElement("div");e.textContent=l.t||" ";if(l.s)e.className=l.s;if(l.c)e.classList.add("c");tk.appendChild(e)}
+  $("#slot").hidden=false;$("#acts").hidden=false;
+  if(anim){const p=$(".paper");p.classList.remove("feed");void p.offsetWidth;p.classList.add("feed")}
+}
+
+// ---------- codificação ESC/POS ----------
+const CP={
+ 860:{"á":0xA0,"à":0x85,"â":0x83,"ã":0x84,"é":0x82,"ê":0x88,"í":0xA1,"ó":0xA2,"ô":0x93,"õ":0x94,"ú":0xA3,"ü":0x81,"ç":0x87,"Á":0x86,"À":0x91,"Â":0x8F,"Ã":0x8E,"É":0x90,"Ê":0x89,"Í":0x8B,"Ó":0x9F,"Ô":0x8C,"Õ":0x99,"Ú":0x96,"Ü":0x9A,"Ç":0x80,"º":0xA7,"ª":0xA6,"«":0xAE,"»":0xAF},
+ 850:{"á":0xA0,"à":0x85,"â":0x83,"ã":0xC6,"é":0x82,"ê":0x88,"í":0xA1,"ó":0xA2,"ô":0x93,"õ":0xE4,"ú":0xA3,"ü":0x81,"ç":0x87,"Á":0xB5,"À":0xB7,"Â":0xB6,"Ã":0xC7,"É":0x90,"Ê":0xD2,"Í":0xD6,"Ó":0xE0,"Ô":0xE2,"Õ":0xE5,"Ú":0xE9,"Ü":0x9A,"Ç":0x80,"º":0xA7,"ª":0xA6,"«":0xAE,"»":0xAF}};
+const PLAIN={"—":"-","–":"-","“":"\"","”":"\"","‘":"'","’":"'","…":"...","·":"-","ō":"o","Ō":"O","ū":"u"};
+function enc(s,cp){const m=CP[cp],out=[];for(let ch of s){ch=PLAIN[ch]||ch;for(const c of ch){if(m&&m[c]!=null)out.push(m[c]);else{const p=c.normalize("NFD")[0];const code=p.charCodeAt(0);out.push(code<128?code:63)}}}return out}
+const CPN={860:3,850:2};
+function escpos(L,cp){
+  const b=[0x1B,0x40,0x1C,0x2E];
+  if(CPN[cp]!=null)b.push(0x1B,0x74,CPN[cp]);
+  for(const l of L){
+    b.push(0x1B,0x61,l.c?1:0);
+    b.push(0x1B,0x45,l.s?1:0);
+    b.push(0x1D,0x21,l.s=="h"?0x01:0x00);
+    b.push(...enc(l.t,cp),0x0A);
+  }
+  b.push(0x1B,0x45,0,0x1D,0x21,0,0x1B,0x61,0,0x1B,0x64,4);
+  return new Uint8Array(b);
+}
+function plain(L){const C=+cfg.cols;return L.map(l=>l.c?" ".repeat(Math.max(0,Math.floor((C-l.t.length)/2)))+l.t:l.t).join("\n")+"\n\n\n\n"}
+const b64=u8=>{let s="";for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s)};
+
+// ---------- envio ----------
+function rawbt(url){
+  const a=document.createElement("a");a.href=url;a.rel="noopener";document.body.appendChild(a);a.click();a.remove();
+  if(inFrame)say("Aqui é só a pré-visualização: o botão Imprimir chama o RawBT ou o AndroidRawBT na versão instalada no celular.");
+}
+async function bleConnect(){
+  const SV=[0x18f0,0xff00,0xffe0,0xfee7,0xae30,"e7810a71-73ae-499d-8c15-faa9aef0c3f2","49535343-fe7d-4ae5-8fa9-9fafd205e455"];
+  try{
+    const dev=await navigator.bluetooth.requestDevice({acceptAllDevices:true,optionalServices:SV});
+    const srv=await dev.gatt.connect();bleCh=null;
+    for(const s of await srv.getPrimaryServices()){for(const c of await s.getCharacteristics()){if(c.properties.writeWithoutResponse||c.properties.write){bleCh=c;break}}if(bleCh)break}
+    say(bleCh?`Conectado a ${dev.name||"impressora"}.`:"Conectou, mas a impressora não aceitou dados por BLE. Use o RawBT.");
+    dev.addEventListener("gattserverdisconnected",()=>{bleCh=null;say("Bluetooth desconectado.")});
+  }catch(e){say("Não conectou: "+(e.message||e)+". Se a impressora só tiver Bluetooth clássico, use o RawBT.")}
+}
+async function bleSend(u8){
+  if(!bleCh){say("Conecte a impressora primeiro (botão Conectar Bluetooth).");return}
+  for(let i=0;i<u8.length;i+=100){const part=u8.slice(i,i+100);
+    if(bleCh.properties.writeWithoutResponse)await bleCh.writeValueWithoutResponse(part);else await bleCh.writeValue(part);
+    await new Promise(r=>setTimeout(r,25))}
+  say("Enviado.");
+}
+function send(L){
+  if(cfg.via=="txt"){const u=new TextEncoder().encode(plain(L));rawbt("rawbt:data:text/plain;base64,"+b64(u));return}
+  const data=escpos(L,cfg.cp);
+  if(cfg.via=="ble")bleSend(data);else rawbt("rawbt:base64,"+b64(data));
+}
+function say(t){$("#hint").textContent=t}
+
+// ---------- sorteio ----------
+function score(it){return answers.reduce((s,a)=>s+a[2].filter(g=>(it.g||[]).includes(g)).length,0)}
+function pick(){
+  let list=all();if(!list.length)return null;
+  if(cfg.norep){const fresh=list.filter(x=>!recent.includes(x.id));if(fresh.length)list=fresh;else recent=[]}
+  let best=list;
+  if(cfg.mode=="quiz"&&answers.length){const sc=list.map(x=>score(x)+Math.random()*0.9);const mx=Math.max(...sc);best=list.filter((x,i)=>sc[i]>=mx-0.95)}
+  const it=best[Math.floor(Math.random()*best.length)];
+  recent.push(it.id);recent=recent.slice(-Math.max(1,all().length-1));store.set("sp-recent",recent);
+  return it;
+}
+function deal(){cur=pick();if(!cur)return;count++;num=count;store.set("sp-count",count);show(true);say("");if(cfg.mode=="quiz"&&cfg.auto)send(ticket())}
+
+// ---------- quiz ----------
+function ask(){
+  const Q=QUIZ[qi];$("#quiz").hidden=false;$("#slot").hidden=true;$("#acts").hidden=true;
+  $("#q-step").textContent=`Pergunta ${qi+1} de ${QUIZ.length}`;$("#q-text").textContent=Q.q;
+  $("#q-opts").innerHTML="";Q.o.forEach((o,i)=>{const b=document.createElement("button");b.textContent=o[0];b.onclick=()=>answer(i);$("#q-opts").appendChild(b)});
+  $("#q-dots").innerHTML=QUIZ.map((_,i)=>`<i class="${i<=qi?"on":""}"></i>`).join("");
+}
+function answer(i){answers.push(QUIZ[qi].o[i]);qi++;if(qi<QUIZ.length)ask();else{$("#quiz").hidden=true;deal()}}
+function restart(){answers=[];qi=0;say("");if(cfg.mode=="quiz")ask();else{$("#quiz").hidden=true;$("#go").hidden=false;deal()}}
+function setMode(m){cfg.mode=m;save();$("#m-quiz").setAttribute("aria-pressed",m=="quiz");$("#m-direto").setAttribute("aria-pressed",m!="quiz");$("#go").hidden=m=="quiz";restart()}
+
+// ---------- acervo ----------
+function list(){
+  const groups=["all",...new Set(all().map(x=>x.k||"Outros"))];if(!groups.includes(filter))filter="all";
+  const fl=$("#filters");fl.innerHTML="";for(const g of groups){const b=document.createElement("button");b.dataset.f=g;b.textContent=g=="all"?"Todos":g;b.setAttribute("aria-pressed",g==filter);fl.appendChild(b)}
+  const nm=mine.length;$("#libinfo").textContent=`${LIB.length} textos ${libSrc=="arquivo"?"do arquivo acervo.csv":"embutidos no app"}${nm?` + ${nm} seus neste celular`:""}.`;
+  const ul=$("#list");ul.innerHTML="";
+  for(const x of all().filter(x=>filter=="all"||(x.k||"Outros")==filter)){
+    const li=document.createElement("li"),sp=document.createElement("span"),bt=document.createElement("button");
+    const b=document.createElement("b");b.textContent=x.a;sp.appendChild(b);
+    if(x.c){const e=document.createElement("em");e.textContent=" conferir";sp.appendChild(e)}
+    sp.appendChild(document.createElement("br"));const sm=document.createElement("small");sm.textContent=x.o||x.t.slice(0,40)+"…";sp.appendChild(sm);
+    bt.textContent=x.mine?"Remover":"Ver";bt.onclick=()=>{if(x.mine){mine=mine.filter(m=>m.id!=x.id);store.set("sp-mine",mine);list()}else{cur=x;answers=[];show(true);$("#quiz").hidden=true;scrollTo({top:0,behavior:"smooth"})}};
+    li.append(sp,bt);ul.appendChild(li);
+  }
+}
+$("#filters").onclick=e=>{const b=e.target.closest("button");if(b){filter=b.dataset.f;list()}};
+$("#a-g").innerHTML=Object.entries(TAGS).map(([k,v])=>`<option value="${k}">${v}</option>`).join("");
+$("#add").addEventListener("submit",e=>{e.preventDefault();
+  const n={id:"m"+Date.now(),t:$("#a-t").value.trim(),a:$("#a-a").value.trim(),y:$("#a-y").value.trim(),o:$("#a-o").value.trim(),b:$("#a-b").value.trim(),g:[...$("#a-g").selectedOptions].map(o=>o.value)};
+  if(!n.t||!n.a)return;mine.push(n);store.set("sp-mine",mine);e.target.reset();filter="mine";list();say("Adicionado ao acervo.")});
+
+// ---------- configurações ----------
+function save(){store.set("sp-cfg",cfg)}
+function syncP(){
+  $("#ble").hidden=cfg.via!="ble";$("#cp").disabled=cfg.via=="txt";
+  $("#pnote").textContent=cfg.via=="ble"?(navigator.bluetooth?"Funciona no Chrome do Android, com o app aberto por https. Só serve se a impressora tiver Bluetooth de baixo consumo (BLE).":"Este navegador não tem Bluetooth web. Use o Chrome no Android, ou o RawBT."):
+    cfg.via=="txt"?"Manda texto puro em UTF-8; o RawBT cuida dos acentos. Sem negrito nem centralização (o app centraliza com espaços).":
+    "Funciona com o RawBT ou com o AndroidRawBT (grátis, sem rodapé). Pareie a impressora no Android, escolha-a no app e faça o Teste de acentos uma vez.";
+}
+for(const k of ["via","cols","cp","title","foot"]){const el=$("#"+k);el.value=cfg[k];el.addEventListener("input",()=>{cfg[k]=el.value;save();syncP();if(cur&&!$("#slot").hidden)show(false)})}
+for(const k of ["auto","norep"]){const el=$("#"+k);el.checked=cfg[k];el.onchange=()=>{cfg[k]=el.checked;save()}}
+$("#ble").onclick=bleConnect;
+$("#test").onclick=()=>{
+  const s="ação ônibus pão é à ü ç ÁÉÍÓÚ ÃÕ Ç";
+  if(cfg.via=="txt"){send([{t:"teste de acentos"},{t:s}]);return}
+  const parts=[0x1B,0x40,0x1C,0x2E];
+  for(const cp of [860,850]){parts.push(0x1B,0x74,CPN[cp],...enc(`PC${cp}: `+s,cp),0x0A)}
+  parts.push(...enc("sem acentos: "+s,0),0x0A,0x1B,0x64,4);
+  const u=new Uint8Array(parts);
+  if(cfg.via=="ble")bleSend(u);else rawbt("rawbt:base64,"+b64(u));
+  say("Veja qual linha saiu com os acentos certos e escolha essa tabela em Acentos.");
+};
+$("#print").onclick=()=>{if(cur)send(ticket())};
+$("#next").onclick=restart;
+$("#go").onclick=()=>{answers=[];deal()};
+$("#m-quiz").onclick=()=>setMode("quiz");
+$("#m-direto").onclick=()=>setMode("direto");
+
+// ---------- offline ----------
+if("serviceWorker" in navigator&&location.protocol=="https:"&&!inFrame){navigator.serviceWorker.register("sw.js").catch(()=>{})}
+
+// ---------- planilha (CSV) ----------
+const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase().trim();
+const TAGKEY={};for(const [k,v] of Object.entries(TAGS)){TAGKEY[norm(k)]=k;TAGKEY[norm(v)]=k}
+function parseCSV(txt){
+  txt=txt.replace(/^\uFEFF/,"");
+  const head=txt.split(/\r?\n/,1)[0],d=[";","\t",","].map(c=>[c,head.split(c).length]).sort((a,b)=>b[1]-a[1])[0][0];
+  const rows=[];let row=[],f="",q=false;
+  for(let i=0;i<txt.length;i++){const c=txt[i];
+    if(q){if(c=='"'){if(txt[i+1]=='"'){f+='"';i++}else q=false}else f+=c}
+    else if(c=='"')q=true;else if(c==d){row.push(f);f=""}
+    else if(c=="\n"||c=="\r"){if(c=="\r"&&txt[i+1]=="\n")i++;row.push(f);rows.push(row);row=[];f=""}
+    else f+=c}
+  if(f||row.length){row.push(f);rows.push(row)}
+  return rows.filter(r=>r.some(x=>x.trim()));
+}
+function hash(s){let h=5381;for(const c of s)h=(h*33+c.charCodeAt(0))>>>0;return h.toString(36)}
+function toItems(rows){
+  if(rows.length<2)return[];const H=rows[0].map(norm);
+  const col=(...names)=>H.findIndex(h=>names.includes(h));
+  const ix={t:col("texto","trecho","poema"),a:col("autor","autora","autor(a)","autoria"),y:col("anos","vida","datas"),o:col("obra","fonte"),b:col("nota","bio","biografia","sobre"),g:col("temas","tema","tags"),k:col("grupo","categoria","colecao"),c:col("conferir"),id:col("id")};
+  if(ix.t<0||ix.a<0)throw new Error("a planilha precisa das colunas texto e autor");
+  const v=(r,i)=>i<0?"":(r[i]||"").trim();
+  return rows.slice(1).map(r=>{const t=v(r,ix.t).replace(/\r/g,""),a=v(r,ix.a);if(!t||!a)return null;
+    return {id:v(r,ix.id)||"c"+hash(t+a),t,a,y:v(r,ix.y),o:v(r,ix.o),b:v(r,ix.b),k:v(r,ix.k)||"Outros",c:/^s/i.test(v(r,ix.c))?1:0,
+      g:v(r,ix.g).split(/[,;\/|]/).map(x=>TAGKEY[norm(x)]).filter(Boolean)}}).filter(Boolean);
+}
+$("#imp").onchange=async e=>{const f=e.target.files[0];if(!f)return;
+  try{const items=toItems(parseCSV(await f.text()));const ids=new Set(mine.map(x=>x.id));let n=0;
+    for(const it of items)if(!ids.has(it.id)){mine.push(Object.assign({},it,{k:it.k=="Outros"?"Meus":it.k}));n++}
+    store.set("sp-mine",mine);list();say(`${n} ${n==1?"texto importado":"textos importados"}${items.length-n?`; ${items.length-n} já estava(m) no acervo`:""}.`)}
+  catch(err){say("Não deu para ler a planilha: "+err.message+".")}
+  e.target.value=""};
+let clearArm=0;$("#clear").onclick=()=>{if(Date.now()-clearArm>4000){clearArm=Date.now();$("#clear").textContent="Toque de novo para apagar";setTimeout(()=>{$("#clear").textContent="Apagar meus textos"},4000);return}
+  mine=[];store.set("sp-mine",mine);clearArm=0;$("#clear").textContent="Apagar meus textos";list();say("Seus textos foram apagados deste celular.")};
+
+syncP();list();setMode(cfg.mode);
+fetch("acervo.csv",{cache:"no-cache"}).then(r=>r.ok?r.text():Promise.reject()).then(txt=>{const items=toItems(parseCSV(txt));if(items.length){LIB=items;libSrc="arquivo";list()}}).catch(()=>{});
+}
+</script>
+</body>
+</html>

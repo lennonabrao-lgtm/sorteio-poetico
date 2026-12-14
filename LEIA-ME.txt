@@ -1,0 +1,91 @@
+SORTEIO POÉTICO: COMO INSTALAR NO CELULAR E IMPRIMIR
+======================================================
+
+Arquivos desta pasta
+- index.html            o app (quiz, sorteio, impressão)
+- acervo.csv            a biblioteca de textos: uma planilha, um texto por linha
+- manifest.webmanifest  nome e ícone do app instalado
+- sw.js                 guarda o app no celular para funcionar sem internet
+- icon-192.png, icon-512.png
+
+1. Publicar uma vez (grátis, uns 5 minutos)
+-------------------------------------------
+O app precisa ser aberto uma vez por um endereço https. Depois disso funciona
+offline. Jeito mais simples: GitHub Pages.
+
+  a. Crie uma conta em github.com e um repositório público, por exemplo "sorteio".
+  b. Clique em "Add file" > "Upload files" e envie os 6 arquivos desta pasta
+     (não precisa enviar este LEIA-ME).
+  c. Vá em Settings > Pages > Branch "main" > Save.
+  d. Em um ou dois minutos o app estará em:
+     https://SEU-USUARIO.github.io/sorteio/
+
+2. Instalar no celular Android
+------------------------------
+  a. Abra esse endereço no Chrome.
+  b. Menu (três pontinhos) > "Instalar app" ou "Adicionar à tela inicial".
+  c. Abra o app pelo ícone uma vez com internet. A partir daí ele abre sem rede.
+  Textos que você adicionar ficam guardados só nesse celular.
+
+3. Preparar a impressora (JK-5801P ou outra de cupom de 58 mm)
+--------------------------------------------------------------
+  a. Ligue a impressora e pareie nas configurações de Bluetooth do Android
+     (PIN costuma ser 0000 ou 1234).
+  b. Instale um destes apps (o Sorteio poético funciona com os dois):
+     - AndroidRawBT: grátis, código aberto, sem anúncio nem rodapé. Baixe o
+       arquivo .apk em github.com/Dzul27/AndroidRawBT > Releases e instale
+       (o Android vai pedir para permitir instalar de fora da Play Store).
+       Ainda é versão beta: teste antes do dia da intervenção.
+     - RawBT (Google Play): mais testado, mas a versão grátis põe um rodapé.
+     No app escolhido, selecione a impressora pareada e papel 58 mm.
+  c. No Sorteio poético, painel "Impressora": deixe "RawBT · texto ESC/POS"
+     e toque em "Teste de acentos". Saem três linhas; escolha em "Acentos"
+     a tabela cuja linha saiu certa (PC860, PC850 ou sem acentos).
+
+4. Usar na rua
+--------------
+  - "Com quiz": a pessoa responde 4 perguntas e recebe um texto ligado às
+    respostas. As respostas não ficam guardadas em lugar nenhum.
+  - "Sorteio direto": um toque, um texto.
+  - Marque "Imprimir sozinho ao terminar o quiz" para o papel sair sem
+    precisar tocar em Imprimir (o Android pode pedir para confirmar o RawBT
+    na primeira vez: escolha "Sempre").
+
+Se aparecer letra chinesa ou símbolos estranhos: refaça o Teste de acentos.
+Se a impressora tiver Bluetooth de baixo consumo (BLE), dá para testar
+"Bluetooth direto pelo Chrome", sem RawBT. Se não conectar, use o AndroidRawBT ou o RawBT.
+
+Como alimentar o acervo em massa
+--------------------------------
+Jeito 1, para todo mundo que usa o app: editar acervo.csv no GitHub.
+  a. Abra acervo.csv no Excel ou no Google Planilhas (Arquivo > Importar).
+  b. Cada linha é um texto. Colunas:
+       texto     o trecho; para quebrar o verso use Alt+Enter dentro da célula
+       autor     nome de quem escreveu (obrigatório, junto com texto)
+       anos      ex.: 1876–1901
+       obra      título e ano
+       nota      duas ou três frases sobre quem escreveu
+       temas     palavras do quiz separadas por vírgula. Use estas:
+                 mar, noite, cidade, natureza, saudade, revolta, amor,
+                 pergunta, riso, silêncio, mudança, sonho, vento, pedra,
+                 janela, orvalho
+       grupo     vira um filtro no app: Brasileiras, Haicais, Cordel...
+       conferir  escreva "sim" se o texto ainda precisa ser checado
+       id        pode deixar vazio nas linhas novas
+  c. Salve como CSV (no Excel: "CSV UTF-8"; no Google Planilhas:
+     Arquivo > Fazer download > .csv) com o nome acervo.csv.
+  d. No GitHub, abra o repositório > Add file > Upload files > envie o
+     acervo.csv novo por cima do antigo > Commit.
+  e. Da próxima vez que o celular abrir o app com internet, ele pega a lista
+     nova e guarda para usar offline.
+
+Jeito 2, só no seu celular: no app, painel Acervo > "Importar planilha".
+  Aceita um CSV com as mesmas colunas. Os textos ficam só naquele aparelho,
+  marcados como seus, e dá para apagar todos com "Apagar meus textos".
+
+Sobre direitos autorais
+-----------------------
+No Brasil, uma obra entra em domínio público 70 anos depois do ano da morte
+de quem escreveu. Em 2026 isso vale para quem morreu até 1955. Ao adicionar
+textos, confira isso (por exemplo, Cecília Meireles, Gilka Machado e
+Guilherme de Almeida ainda estão protegidos).
