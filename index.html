@@ -96,6 +96,7 @@ textarea{min-height:110px;resize:vertical}
 .chk input{width:22px;height:22px;flex:none}
 ul{list-style:none;margin:0;padding:0;max-height:340px;overflow:auto}
 li{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #fff2;font-size:15px}
+.acts{display:flex;gap:6px;flex-shrink:0}.acts .warn{background:#c62828;color:#fff;border-color:#c62828}
 li small{color:var(--soft)}
 li em{color:var(--acc);font-style:normal;font-size:13px}
 li button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;flex:none}
@@ -214,12 +215,13 @@ const BASE=[
 
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
-let mine=store.get("sp-mine",[]),count=store.get("sp-count",0),recent=store.get("sp-recent",[]);
+let hidden=store.get("sp-hidden",[]),mine=store.get("sp-mine",[]),count=store.get("sp-count",0),recent=store.get("sp-recent",[]);
 const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"Um dia eu sonhei com esse projeto e agora ele existe... acompanhe meus outros sonhos em @lennonpepper",auto:false,norep:true,mode:"quiz",feed:"3"},store.get("sp-cfg",{}));
 if(["leve este papel com você","essa é uma iniciativa poética de @lennonpepper","\"cada ser tem sonhos à sua maneira\" e um dia eu sonhei com esse projeto... agora ele está aqui na sua mão! Acompanhe meus sonhos em @lennonpepper","Um dia eu sonhei com esse projeto e agora ele está aqui na sua mão! Acompanhe meus sonhos em @lennonpepper"].includes(cfg.foot))cfg.foot="Um dia eu sonhei com esse projeto e agora ele existe... acompanhe meus outros sonhos em @lennonpepper";
 let cur=null,num=0,answers=[],qi=0,filter="all",bleCh=null;
 let LIB=BASE,libSrc="embutido";
-const all=()=>LIB.concat(mine.map(x=>Object.assign({k:"Meus"},x,{mine:true})));
+const every=()=>LIB.concat(mine.map(x=>Object.assign({k:"Meus"},x,{mine:true})));
+const all=()=>every().filter(x=>!hidden.includes(x.id));
 const inFrame=(()=>{try{return window.top!==window}catch{return true}})();
 
 // ---------- layout do bilhete: linhas com estilo ----------
@@ -338,16 +340,28 @@ function setMode(m){cfg.mode=m;save();$("#m-quiz").setAttribute("aria-pressed",m
 
 // ---------- acervo ----------
 function list(){
-  const groups=["all",...new Set(all().map(x=>x.k||"Outros"))];if(!groups.includes(filter))filter="all";
-  const fl=$("#filters");fl.innerHTML="";for(const g of groups){const b=document.createElement("button");b.dataset.f=g;b.textContent=g=="all"?"Todos":g;b.setAttribute("aria-pressed",g==filter);fl.appendChild(b)}
-  const nm=mine.length;$("#libinfo").textContent=`${LIB.length} textos ${libSrc=="arquivo"?"do arquivo acervo.csv":"embutidos no app"}${nm?` + ${nm} seus neste celular`:""}.`;
+  const vis=all(),out=every().filter(x=>hidden.includes(x.id));
+  const groups=["all",...new Set(vis.map(x=>x.k||"Outros"))];if(out.length)groups.push("hidden");if(!groups.includes(filter))filter="all";
+  const fl=$("#filters");fl.innerHTML="";for(const g of groups){const b=document.createElement("button");b.dataset.f=g;b.textContent=g=="all"?"Todos":g=="hidden"?`Removidos (${out.length})`:g;b.setAttribute("aria-pressed",g==filter);fl.appendChild(b)}
+  const nm=mine.length;$("#libinfo").textContent=`${LIB.length} textos ${libSrc=="arquivo"?"do arquivo acervo.csv":"embutidos no app"}${nm?` + ${nm} seus neste celular`:""}.${out.length?` ${out.length} fora do sorteio.`:""}`;
   const ul=$("#list");ul.innerHTML="";
-  for(const x of all().filter(x=>filter=="all"||(x.k||"Outros")==filter)){
-    const li=document.createElement("li"),sp=document.createElement("span"),bt=document.createElement("button");
+  const rows=filter=="hidden"?out:vis.filter(x=>filter=="all"||(x.k||"Outros")==filter);
+  for(const x of rows){
+    const li=document.createElement("li"),sp=document.createElement("span"),bx=document.createElement("span");bx.className="acts";
     const b=document.createElement("b");b.textContent=x.a;sp.appendChild(b);
     if(x.c){const e=document.createElement("em");e.textContent=" conferir";sp.appendChild(e)}
     sp.appendChild(document.createElement("br"));const sm=document.createElement("small");sm.textContent=x.o||x.t.slice(0,40)+"…";sp.appendChild(sm);
-    bt.textContent=x.mine?"Remover":"Ver";bt.onclick=()=>{if(x.mine){mine=mine.filter(m=>m.id!=x.id);store.set("sp-mine",mine);list()}else{cur=x;answers=[];show(true);$("#quiz").hidden=true;scrollTo({top:0,behavior:"smooth"})}};
+    const mk=(t,f)=>{const k=document.createElement("button");k.textContent=t;k.onclick=f;bx.appendChild(k);return k};
+    if(filter=="hidden"){mk("Voltar",()=>{hidden=hidden.filter(h=>h!=x.id);store.set("sp-hidden",hidden);list();say("Voltou para o sorteio.")})}
+    else{
+      mk("Ver",()=>{cur=x;answers=[];show(true);$("#quiz").hidden=true;scrollTo({top:0,behavior:"smooth"})});
+      const lab=x.mine?"Apagar":"Tirar";let arm=0;const k=mk(lab,()=>{
+        if(Date.now()-arm>3000){arm=Date.now();k.textContent="Certeza?";k.classList.add("warn");setTimeout(()=>{k.textContent=lab;k.classList.remove("warn")},3000);return}
+        if(x.mine){mine=mine.filter(m=>m.id!=x.id);store.set("sp-mine",mine);say("Texto apagado deste celular.")}
+        else{hidden.push(x.id);store.set("sp-hidden",hidden);say("Tirado do sorteio. Dá para devolver em Removidos.")}
+        list()});
+    }
+    const bt=bx;
     li.append(sp,bt);ul.appendChild(li);
   }
 }
