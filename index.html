@@ -120,7 +120,7 @@ li button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;flex:no
         <select id="cp"><option value="860">PC860 português</option><option value="850">PC850 multilíngue</option><option value="0">Sem acentos</option></select></div>
     </div>
     <label for="title">Cabeçalho</label><input id="title" value="sorteio poético">
-    <label for="foot">Rodapé</label><input id="foot" value="essa é uma iniciativa poética de @lennonpepper">
+    <label for="foot">Rodapé</label><input id="foot" value="Um dia eu sonhei com esse projeto e agora ele existe... acompanhe meus outros sonhos em @lennonpepper">
     <label for="feed">Papel em branco no fim</label>
     <select id="feed"><option value="0">0 linhas</option><option value="1">1 linha</option><option value="2">2 linhas</option><option value="3">3 linhas</option><option value="4">4 linhas</option></select>
     <p class="note">Se o rodapé ficar preso na impressora na hora de rasgar, aumente.</p>
@@ -128,6 +128,7 @@ li button{min-height:36px;padding:0 12px;font-size:14px;border-width:1px;flex:no
     <label class="chk"><input type="checkbox" id="norep" checked> Evitar repetir textos</label>
     <div class="row" style="justify-content:flex-start;margin-top:14px">
       <button id="test">Teste de acentos</button>
+      <button id="styles">Teste de estilos</button>
       <button id="ble" hidden>Conectar Bluetooth</button>
     </div>
     <p class="note" id="pnote"></p>
@@ -201,8 +202,8 @@ const BASE=[
 const $=s=>document.querySelector(s);
 const store={get(k,d){try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch{return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{}}};
 let mine=store.get("sp-mine",[]),count=store.get("sp-count",0),recent=store.get("sp-recent",[]);
-const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"essa é uma iniciativa poética de @lennonpepper",auto:false,norep:true,mode:"quiz",feed:"3"},store.get("sp-cfg",{}));
-if(cfg.foot==="leve este papel com você")cfg.foot="essa é uma iniciativa poética de @lennonpepper";
+const cfg=Object.assign({via:"esc",cols:"32",cp:"860",title:"sorteio poético",foot:"Um dia eu sonhei com esse projeto e agora ele existe... acompanhe meus outros sonhos em @lennonpepper",auto:false,norep:true,mode:"quiz",feed:"3"},store.get("sp-cfg",{}));
+if(["leve este papel com você","essa é uma iniciativa poética de @lennonpepper","\"cada ser tem sonhos à sua maneira\" e um dia eu sonhei com esse projeto... agora ele está aqui na sua mão! Acompanhe meus sonhos em @lennonpepper","Um dia eu sonhei com esse projeto e agora ele está aqui na sua mão! Acompanhe meus sonhos em @lennonpepper"].includes(cfg.foot))cfg.foot="Um dia eu sonhei com esse projeto e agora ele existe... acompanhe meus outros sonhos em @lennonpepper";
 let cur=null,num=0,answers=[],qi=0,filter="all",bleCh=null;
 let LIB=BASE,libSrc="embutido";
 const all=()=>LIB.concat(mine.map(x=>Object.assign({k:"Meus"},x,{mine:true})));
@@ -214,10 +215,10 @@ function ticket(){
   const C=+cfg.cols,it=cur,L=[];const add=(t,s="",c=false)=>L.push({t,s,c});
   const d=new Date(),date=`${String(d.getDate()).padStart(2,"0")}/${String(d.getMonth()+1).padStart(2,"0")}/${d.getFullYear()}`;
   const H=Math.floor(C/2);
+  add("*".repeat(C));
   if(cfg.title)wrap(cfg.title,H).forEach(t=>add(t,"x2",true));
-  add("");
   add(`nº ${String(num).padStart(4,"0")} · ${date}`,"",true);
-  add("-".repeat(C));add("");
+  add("*".repeat(C));add("");
   wrap(it.t,C,"  ").forEach(t=>add(t));
   add("");add("-".repeat(C));
   wrap(it.a,C).forEach(t=>add(t,"h"));
@@ -225,7 +226,7 @@ function ticket(){
   if(it.o)wrap(it.o,C).forEach(t=>add(t));
   if(it.b){add("");wrap(it.b,C).forEach(t=>add(t))}
   add("-".repeat(C));
-  if(cfg.foot)wrap(cfg.foot,C).forEach(t=>add(t,"",true));
+  if(cfg.foot)wrap(cfg.foot,C).forEach(t=>add(t));
   return L;
 }
 function show(anim){
@@ -344,6 +345,30 @@ function syncP(){
 for(const k of ["via","cols","cp","title","foot","feed"]){const el=$("#"+k);el.value=cfg[k];el.addEventListener("input",()=>{cfg[k]=el.value;save();syncP();if(cur&&!$("#slot").hidden)show(false)})}
 for(const k of ["auto","norep"]){const el=$("#"+k);el.checked=cfg[k];el.onchange=()=>{cfg[k]=el.checked;save()}}
 $("#ble").onclick=bleConnect;
+$("#styles").onclick=()=>{
+  if(cfg.via=="txt"){say("O teste de estilos precisa do modo ESC/POS ou do Bluetooth direto.");return}
+  const cp=cfg.cp,R=[0x1B,0x45,0,0x1B,0x2D,0,0x1D,0x42,0,0x1B,0x4D,0,0x1D,0x21,0,0x1B,0x35,0x1B,0x7B,0,0x1B,0x61,0];
+  const b=[0x1B,0x40,0x1C,0x2E];if(CPN[cp]!=null)b.push(0x1B,0x74,CPN[cp]);
+  const line=(label,on,txt="sonhos @lennonpepper",center=false)=>{b.push(...enc(label,cp),0x0A);if(center)b.push(0x1B,0x61,1);b.push(...on,...enc(txt,cp),0x0A,...R,0x0A)};
+  line("1 normal",[]);
+  line("2 negrito",[0x1B,0x45,1]);
+  line("3 sublinhado fino",[0x1B,0x2D,1]);
+  line("4 sublinhado grosso",[0x1B,0x2D,2]);
+  line("5 invertido",[0x1D,0x42,1]," sonhos @lennonpepper ");
+  line("6 invertido + negrito",[0x1D,0x42,1,0x1B,0x45,1]," sorteio poético ",true);
+  line("7 letra pequena (fonte B)",[0x1B,0x4D,1],"Um dia eu sonhei com esse projeto e agora ele existe...");
+  line("8 letra pequena + negrito",[0x1B,0x4D,1,0x1B,0x45,1]);
+  line("9 tentativa de itálico",[0x1B,0x34]);
+  line("10 só largura dupla",[0x1D,0x21,0x10],"sonhos");
+  line("11 só altura dupla",[0x1D,0x21,0x01]);
+  line("12 tamanho duplo",[0x1D,0x21,0x11],"sonhos");
+  line("13 tamanho triplo",[0x1D,0x21,0x22],"sonhos");
+  line("14 de cabeça pra baixo",[0x1B,0x7B,1]);
+  b.push(...R);if(+cfg.feed)b.push(0x1B,0x64,+cfg.feed);
+  const u=new Uint8Array(b);
+  if(cfg.via=="ble")bleSend(u);else rawbt("rawbt:base64,"+b64(u));
+  say("Saem 14 variações numeradas. Me diga os números que você gostou e onde quer usar cada uma.");
+};
 $("#test").onclick=()=>{
   const s="ação ônibus pão é à ü ç ÁÉÍÓÚ ÃÕ Ç";
   if(cfg.via=="txt"){send([{t:"teste de acentos"},{t:s}]);return}
