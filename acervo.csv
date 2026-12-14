@@ -1,65 +1,337 @@
-﻿"id";"texto";"autor";"anos";"obra";"nota";"temas";"grupo";"conferir"
+﻿"id";"texto";"autor";"anos";"obra";"nota";"temas";"grupo";"conferir";"sugestao"
 "gd";"Minha terra tem palmeiras,
 Onde canta o Sabiá;
 As aves, que aqui gorjeiam,
-Não gorjeiam como lá.";"Gonçalves Dias";"1823–1864";"Canção do Exílio, 1843";"Maranhense. Escreveu o poema estudando em Coimbra, com saudade de casa. Morreu num naufrágio quase à vista da costa do Maranhão.";"saudade, natureza";"Brasileiros";""
+Não gorjeiam como lá.";"Gonçalves Dias";"1823–1864";"Canção do Exílio, 1843";"Maranhense. Escreveu o poema estudando em Coimbra, com saudade de casa. Morreu num naufrágio quase à vista da costa do Maranhão.";"saudade, natureza";"Brasileiros";"";""
 "aa";"Vês! Ninguém assistiu ao formidável
 Enterro de tua última quimera.
 Somente a Ingratidão — esta pantera —
-Foi tua companheira inseparável!";"Augusto dos Anjos";"1884–1914";"Versos Íntimos, em Eu, 1912";"Paraibano. Publicou um só livro, misturando vocabulário científico e angústia. Morreu aos 30 anos, em Leopoldina (MG).";"pergunta, revolta, pedra, noite";"Brasileiros";""
+Foi tua companheira inseparável!";"Augusto dos Anjos";"1884–1914";"Versos Íntimos, em Eu, 1912";"Paraibano. Publicou um só livro, misturando vocabulário científico e angústia. Morreu aos 30 anos, em Leopoldina (MG).";"pergunta, revolta, pedra, noite";"Brasileiros";"";""
 "ob";"""Ora (direis) ouvir estrelas! Certo
 Perdeste o senso!"" E eu vos direi, no entanto,
 Que, para ouvi-las, muita vez desperto
-E abro as janelas, pálido de espanto...";"Olavo Bilac";"1865–1918";"Via Láctea, XIII, 1888";"Carioca, parnasiano, eleito ""príncipe dos poetas"". Jornalista e autor da letra do Hino à Bandeira.";"noite, sonho, janela, amor";"Brasileiros";""
-"ma1";"Ao verme que primeiro roeu as frias carnes do meu cadáver dedico como saudosa lembrança estas memórias póstumas.";"Machado de Assis";"1839–1908";"Memórias Póstumas de Brás Cubas, 1881";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"riso, pergunta, pedra";"Brasileiros";""
-"ma2";"Ao vencido, ódio ou compaixão; ao vencedor, as batatas.";"Machado de Assis";"1839–1908";"Quincas Borba, 1891";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"riso, revolta, cidade";"Brasileiros";""
+E abro as janelas, pálido de espanto...";"Olavo Bilac";"1865–1918";"Via Láctea, XIII, 1888";"Carioca, parnasiano, eleito ""príncipe dos poetas"". Jornalista e autor da letra do Hino à Bandeira.";"noite, sonho, janela, amor";"Brasileiros";"";""
+"ma1";"Ao verme que primeiro roeu as frias carnes do meu cadáver dedico como saudosa lembrança estas memórias póstumas.";"Machado de Assis";"1839–1908";"Memórias Póstumas de Brás Cubas, 1881";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"riso, pergunta, pedra";"Brasileiros";"";""
+"ma2";"Ao vencido, ódio ou compaixão; ao vencedor, as batatas.";"Machado de Assis";"1839–1908";"Quincas Borba, 1891";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"riso, revolta, cidade";"Brasileiros";"";""
 "cs";"Ó Formas alvas, brancas, Formas claras
 De luares, de neves, de neblinas!
 Ó Formas vagas, fluidas, cristalinas...
-Incensos dos turíbulos das aras...";"Cruz e Sousa";"1861–1898";"Antífona, em Broquéis, 1893";"Catarinense, filho de pais escravizados. Chamado de ""Cisne Negro"", é o grande nome do simbolismo no Brasil.";"noite, sonho, silêncio, vento";"Brasileiros";""
+Incensos dos turíbulos das aras...";"Cruz e Sousa";"1861–1898";"Antífona, em Broquéis, 1893";"Catarinense, filho de pais escravizados. Chamado de ""Cisne Negro"", é o grande nome do simbolismo no Brasil.";"noite, sonho, silêncio, vento";"Brasileiros";"";""
 "ca";"'Stamos em pleno mar... Doudo no espaço
 Brinca o luar — dourada borboleta;
 E as vagas após ele correm... cansam
-Como turba de infantes inquieta.";"Castro Alves";"1847–1871";"O Navio Negreiro, 1869";"Baiano, conhecido como ""poeta dos escravos"" pela poesia abolicionista. Morreu aos 24 anos.";"mar, noite, revolta, mudança";"Brasileiros";""
+Como turba de infantes inquieta.";"Castro Alves";"1847–1871";"O Navio Negreiro, 1869";"Baiano, conhecido como ""poeta dos escravos"" pela poesia abolicionista. Morreu aos 24 anos.";"mar, noite, revolta, mudança";"Brasileiros";"";""
 "az";"Se eu morresse amanhã, viria ao menos
 Fechar meus olhos minha triste irmã;
 Minha mãe de saudades morreria
-Se eu morresse amanhã!";"Álvares de Azevedo";"1831–1852";"Se eu morresse amanhã, 1853";"Paulista, ultrarromântico, estudante de Direito. Morreu aos 20 anos; quase toda a obra saiu depois.";"saudade, amor, pergunta";"Brasileiros";""
-"rp";"""Vais encontrar o mundo"", disse-me meu pai, à porta do Ateneu. ""Coragem para a luta.""";"Raul Pompeia";"1863–1895";"O Ateneu, 1888";"Fluminense, abolicionista e republicano. Desenhava as próprias ilustrações.";"cidade, mudança, pedra";"Brasileiros";""
+Se eu morresse amanhã!";"Álvares de Azevedo";"1831–1852";"Se eu morresse amanhã, 1853";"Paulista, ultrarromântico, estudante de Direito. Morreu aos 20 anos; quase toda a obra saiu depois.";"saudade, amor, pergunta";"Brasileiros";"";""
+"rp";"""Vais encontrar o mundo"", disse-me meu pai, à porta do Ateneu. ""Coragem para a luta.""";"Raul Pompeia";"1863–1895";"O Ateneu, 1888";"Fluminense, abolicionista e republicano. Desenhava as próprias ilustrações.";"cidade, mudança, pedra";"Brasileiros";"";""
 "mf";"Minha afeição era pura.
 Não era engano, cordura,
 Não era afeto mentido;
 Se ela assim te não cativa,
 Esquece-a, que sou altiva,
-Esquece-a, sim — fementido.";"Maria Firmina dos Reis";"1822–1917";"Cantos à beira-mar, 1871";"Maranhense, mulher negra, professora e musicista. Seu romance Úrsula (1859) é um dos primeiros escritos por uma mulher no Brasil e denuncia a escravidão.";"amor, revolta, mar";"Brasileiras";""
+Esquece-a, sim — fementido.";"Maria Firmina dos Reis";"1822–1917";"Cantos à beira-mar, 1871";"Maranhense, mulher negra, professora e musicista. Seu romance Úrsula (1859) é um dos primeiros escritos por uma mulher no Brasil e denuncia a escravidão.";"amor, revolta, mar";"Brasileiras";"";""
 "au1";"Não vês? Minh'alma é como a pena branca
-Que o vento amigo da poeira arranca";"Auta de Souza";"1876–1901";"Horto, 1900";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"vento, sonho, silêncio";"Brasileiras";""
+Que o vento amigo da poeira arranca";"Auta de Souza";"1876–1901";"Horto, 1900";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"vento, sonho, silêncio";"Brasileiras";"";""
 "au2";"Minh'alma vai cantar, alma sagrada!
 Raio de sol dos meus primeiros dias...
-Gota de luz das regiões sombrias";"Auta de Souza";"1876–1901";"Horto, 1900 (poema à avó, Dindinha)";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"saudade, amor, natureza";"Brasileiras";""
+Gota de luz das regiões sombrias";"Auta de Souza";"1876–1901";"Horto, 1900 (poema à avó, Dindinha)";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"saudade, amor, natureza";"Brasileiras";"";""
 "au3";"Longe da mágoa, enfim no céu repousa
-Quem sofreu muito e quem amou demais.";"Auta de Souza";"1876–1901";"versos gravados em seu túmulo";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"amor, silêncio, saudade";"Brasileiras";""
+Quem sofreu muito e quem amou demais.";"Auta de Souza";"1876–1901";"versos gravados em seu túmulo";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"amor, silêncio, saudade";"Brasileiras";"";""
 "fj";"Musa! um gesto sequer de dor ou de sincero
-Luto jamais te afeie o cândido semblante!";"Francisca Júlia";"1871–1920";"Musa Impassível, em Mármores, 1895";"Paulista, principal voz feminina do parnasianismo. Começou a publicar adolescente; houve quem duvidasse que uma mulher escrevesse aqueles versos. Brecheret esculpiu a Musa Impassível para o seu túmulo.";"pedra, silêncio, pergunta";"Brasileiras";"sim"
+Luto jamais te afeie o cândido semblante!";"Francisca Júlia";"1871–1920";"Musa Impassível, em Mármores, 1895";"Paulista, principal voz feminina do parnasianismo. Começou a publicar adolescente; houve quem duvidasse que uma mulher escrevesse aqueles versos. Brecheret esculpiu a Musa Impassível para o seu túmulo.";"pedra, silêncio, pergunta";"Brasileiras";"sim";""
 "fe";"Eu sou a que no mundo anda perdida,
 Eu sou a que na vida não tem norte,
 Sou a irmã do Sonho, e desta sorte
-Sou a crucificada... a dolorida...";"Florbela Espanca";"1894–1930";"Eu, em Livro de Mágoas, 1919";"Portuguesa de Vila Viçosa, uma das primeiras mulheres a cursar Direito em Lisboa. Escreveu sonetos sobre desejo e solidão sem pedir licença.";"pergunta, sonho, saudade";"Portugal";""
+Sou a crucificada... a dolorida...";"Florbela Espanca";"1894–1930";"Eu, em Livro de Mágoas, 1919";"Portuguesa de Vila Viçosa, uma das primeiras mulheres a cursar Direito em Lisboa. Escreveu sonetos sobre desejo e solidão sem pedir licença.";"pergunta, sonho, saudade";"Portugal";"";""
 "h1";"O velho tanque —
 uma rã mergulha:
-barulho de água.";"Matsuo Bashō";"1644–1694";"haicai de 1686, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"silêncio, natureza, orvalho";"Haicais";""
+barulho de água.";"Matsuo Bashō";"1644–1694";"haicai de 1686, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"silêncio, natureza, orvalho";"Haicais";"";""
 "h2";"Capim de verão —
 tudo o que resta
-dos sonhos dos guerreiros.";"Matsuo Bashō";"1644–1694";"Trilha estreita ao confim, 1689, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"natureza, saudade, mudança";"Haicais";""
+dos sonhos dos guerreiros.";"Matsuo Bashō";"1644–1694";"Trilha estreita ao confim, 1689, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"natureza, saudade, mudança";"Haicais";"";""
 "h3";"Caracol,
 sobe devagar, devagar,
-o monte Fuji!";"Kobayashi Issa";"1763–1828";"haicai, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"riso, mudança, natureza";"Haicais";""
+o monte Fuji!";"Kobayashi Issa";"1763–1828";"haicai, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"riso, mudança, natureza";"Haicais";"";""
 "h4";"Mundo de orvalho —
 é um mundo de orvalho,
-e no entanto, e no entanto...";"Kobayashi Issa";"1763–1828";"escrito após a morte da filha, 1819, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"orvalho, saudade, pergunta";"Haicais";""
+e no entanto, e no entanto...";"Kobayashi Issa";"1763–1828";"escrito após a morte da filha, 1819, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"orvalho, saudade, pergunta";"Haicais";"";""
 "h5";"Flores de colza —
 a lua a leste,
-o sol a oeste.";"Yosa Buson";"1716–1784";"haicai, tradução livre";"Poeta e pintor. Seus haicais parecem pinturas: cor, luz e espaço em poucas sílabas.";"natureza, noite, silêncio";"Haicais";""
+o sol a oeste.";"Yosa Buson";"1716–1784";"haicai, tradução livre";"Poeta e pintor. Seus haicais parecem pinturas: cor, luz e espaço em poucas sílabas.";"natureza, noite, silêncio";"Haicais";"";""
 "h6";"A ipomeia
 prendeu o balde do poço —
-peço água emprestada.";"Fukuda Chiyo-ni";"1703–1775";"haicai, tradução livre";"Poeta de Kaga, uma das grandes mulheres do haicai. Escrevia desde menina e mais tarde se fez monja budista.";"natureza, orvalho, riso, amor";"Haicais";""
+peço água emprestada.";"Fukuda Chiyo-ni";"1703–1775";"haicai, tradução livre";"Poeta de Kaga, uma das grandes mulheres do haicai. Escrevia desde menina e mais tarde se fez monja budista.";"natureza, orvalho, riso, amor";"Haicais";"";""
+"ma3";"Uma noite destas, vindo da cidade para o Engenho Novo, encontrei no trem da Central um rapaz aqui do bairro, que eu conheço de vista e de chapéu.";"Machado de Assis";"1839–1908";"Dom Casmurro, 1899";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"cidade, noite, riso";"Brasileiros";"";""
+"ma4";"Você já reparou nos olhos dela? São assim de cigana oblíqua e dissimulada.";"Machado de Assis";"1839–1908";"Dom Casmurro, 1899";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"amor, pergunta";"Brasileiros";"";""
+"ma5";"Não tive filhos, não transmiti a nenhuma criatura o legado da nossa miséria.";"Machado de Assis";"1839–1908";"Memórias Póstumas de Brás Cubas, 1881";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"riso, pergunta, pedra";"Brasileiros";"";""
+"ma6";"Hamlet observa a Horácio que há mais coisas no céu e na terra do que sonha a nossa filosofia.";"Machado de Assis";"1839–1908";"A Cartomante, em Várias Histórias, 1896";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"pergunta, noite, sonho";"Brasileiros";"";""
+"ma7";"Querida, ao pé do leito derradeiro
+Em que descansas dessa longa vida,
+Aqui venho e virei, pobre querida,
+Trazer-te o coração do companheiro.";"Machado de Assis";"1839–1908";"A Carolina, 1906";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras. Escreveu este soneto para a esposa, Carolina, morta em 1904.";"amor, saudade, silêncio";"Brasileiros";"";""
+"ma8";"Bailando no ar, gemia inquieto vaga-lume:
+""Quem me dera que fosse aquela loura estrela,
+Que arde no eterno azul, como uma eterna vela!""
+Mas a estrela, fitando a lua, com ciúme:";"Machado de Assis";"1839–1908";"Círculo Vicioso, em Ocidentais, 1901";"Carioca do Morro do Livramento, neto de pessoas escravizadas alforriadas. Tipógrafo na juventude, fundou e presidiu a Academia Brasileira de Letras.";"noite, sonho, riso";"Brasileiros";"";""
+"alph1";"Quando Ismália enlouqueceu,
+Pôs-se na torre a sonhar...
+Viu uma lua no céu,
+Viu outra lua no mar.";"Alphonsus de Guimaraens";"1870–1921";"Ismália";"Mineiro de Ouro Preto, juiz em Mariana, grande nome do simbolismo. Teve quinze filhos e escreveu sobre amor, luar e morte.";"noite, sonho, mar, janela";"Brasileiros";"";""
+"alph2";"Hão de chorar por ela os cinamomos,
+Murchando as flores ao tombar do dia.
+Dos laranjais hão de cair os pomos,
+Lembrando-se daquela que os colhia.";"Alphonsus de Guimaraens";"1870–1921";"soneto";"Mineiro de Ouro Preto, juiz em Mariana, grande nome do simbolismo. Teve quinze filhos e escreveu sobre amor, luar e morte.";"saudade, natureza, silêncio";"Brasileiros";"";""
+"greg1";"Triste Bahia! Ó quão dessemelhante
+Estás e estou do nosso antigo estado!
+Pobre te vejo a ti, tu a mi empenhado,
+Rica te vi eu já, tu a mi abundante.";"Gregório de Matos";"1636–1696";"À cidade da Bahia, século XVII";"Baiano, estudou em Coimbra e ganhou o apelido de Boca do Inferno pelas sátiras contra os poderosos. Acabou desterrado para Angola.";"cidade, saudade, revolta";"Brasileiros";"";""
+"greg2";"A cada canto um grande conselheiro,
+Que nos quer governar cabana, e vinha;
+Não sabem governar sua cozinha,
+E podem governar o mundo inteiro.";"Gregório de Matos";"1636–1696";"soneto satírico, século XVII";"Baiano, estudou em Coimbra e ganhou o apelido de Boca do Inferno pelas sátiras contra os poderosos. Acabou desterrado para Angola.";"riso, revolta, cidade";"Brasileiros";"";""
+"gama";"Se negro sou, ou sou bode,
+Pouco importa. O que isto pode?
+Bodes há de toda casta,
+Pois que a espécie é muito vasta...";"Luiz Gama";"1830–1882";"Quem sou eu? (A Bodarrada), 1859";"Baiano, filho da africana Luísa Mahin. Vendido como escravizado pelo próprio pai aos 10 anos, reconquistou a liberdade e, advogado sem diploma, libertou centenas de pessoas.";"revolta, riso, pergunta";"Brasileiros";"";""
+"osw1";"Quando o português chegou
+Debaixo duma bruta chuva
+Vestiu o índio
+Que pena!
+Fosse uma manhã de sol
+O índio tinha despido
+O português.";"Oswald de Andrade";"1890–1954";"Erro de português, 1925";"Paulista, um dos agitadores da Semana de Arte Moderna de 1922. Escreveu o Manifesto Antropófago: comer a cultura dos outros para fazer a nossa.";"riso, revolta, natureza";"Brasileiros";"";""
+"osw2";"Aprendi com meu filho de dez anos
+Que a poesia é a descoberta
+Das coisas que eu nunca vi";"Oswald de Andrade";"1890–1954";"3 de maio, em Pau-Brasil, 1925";"Paulista, um dos agitadores da Semana de Arte Moderna de 1922. Escreveu o Manifesto Antropófago: comer a cultura dos outros para fazer a nossa.";"sonho, pergunta, riso";"Brasileiros";"";""
+"osw3";"Só a Antropofagia nos une. Socialmente. Economicamente. Filosoficamente.
+Tupi, or not tupi that is the question.
+A alegria é a prova dos nove.";"Oswald de Andrade";"1890–1954";"Manifesto Antropófago, 1928";"Paulista, um dos agitadores da Semana de Arte Moderna de 1922. Escreveu o Manifesto Antropófago: comer a cultura dos outros para fazer a nossa.";"revolta, riso, mudança";"Brasileiros";"";""
+"osw4";"Meu amor me ensinou a ser simples
+Como um largo de igreja
+Onde não há nem um sino
+Nem um lápis
+Nem uma sensualidade";"Oswald de Andrade";"1890–1954";"Ditirambo, em Pau-Brasil, 1925";"Paulista, um dos agitadores da Semana de Arte Moderna de 1922. Escreveu o Manifesto Antropófago: comer a cultura dos outros para fazer a nossa.";"amor, silêncio";"Brasileiros";"";""
+"mario1";"Eu sou trezentos, sou trezentos-e-cincoenta,
+Mas um dia afinal eu toparei comigo...
+Tenhamos paciência, andorinhas curtas,
+Só o esquecimento é que condensa,
+E então minha alma servirá de abrigo.";"Mário de Andrade";"1893–1945";"Eu sou trezentos, em Remate de Males, 1930";"Paulista, poeta, músico e pesquisador. Viajou pelo Brasil anotando cantos e danças populares e escreveu Macunaíma.";"pergunta, mudança, sonho";"Brasileiros";"";""
+"mario2";"No fundo do mato-virgem nasceu Macunaíma, herói de nossa gente. Era preto retinto e filho do medo da noite.";"Mário de Andrade";"1893–1945";"Macunaíma, 1928";"Paulista, poeta, músico e pesquisador. Viajou pelo Brasil anotando cantos e danças populares e escreveu Macunaíma.";"natureza, noite, riso";"Brasileiros";"";""
+"casimiro";"Oh! que saudades que tenho
+Da aurora da minha vida,
+Da minha infância querida
+Que os anos não trazem mais!";"Casimiro de Abreu";"1839–1860";"Meus oito anos, em As Primaveras, 1859";"Fluminense de Barra de São João. Escreveu quase tudo em Lisboa, com saudade de casa, e morreu de tuberculose aos 21 anos.";"saudade, natureza, sonho";"Brasileiros";"";""
+"irac1";"Verdes mares bravios de minha terra natal, onde canta a jandaia nas frondes da carnaúba;";"José de Alencar";"1829–1877";"Iracema, 1865";"Cearense, romancista e político. Quis inventar uma literatura com a cara do Brasil, das florestas às cidades.";"mar, saudade, natureza";"Brasileiros";"";""
+"irac2";"Além, muito além daquela serra, que ainda azula no horizonte, nasceu Iracema. Iracema, a virgem dos lábios de mel, que tinha os cabelos mais negros que a asa da graúna, e mais longos que seu talhe de palmeira.";"José de Alencar";"1829–1877";"Iracema, 1865";"Cearense, romancista e político. Quis inventar uma literatura com a cara do Brasil, das florestas às cidades.";"natureza, amor";"Brasileiros";"";""
+"euclides";"O sertanejo é, antes de tudo, um forte.";"Euclides da Cunha";"1866–1909";"Os Sertões, 1902";"Fluminense, engenheiro e jornalista. Cobriu a Guerra de Canudos e transformou a reportagem num livro enorme e inquieto.";"pedra, natureza, revolta";"Brasileiros";"";""
+"aa2";"Eu, filho do carbono e do amoníaco,
+Monstro de escuridão e rutilância,
+Sofro, desde a epigênese da infância,
+A influência má dos signos do zodíaco.";"Augusto dos Anjos";"1884–1914";"Psicologia de um Vencido, em Eu, 1912";"Paraibano. Publicou um só livro, misturando vocabulário científico e angústia. Morreu aos 30 anos, em Leopoldina (MG).";"pergunta, noite, pedra";"Brasileiros";"";""
+"leandro";"Seca as terras as folhas caem,
+Morre o gado sai o povo,
+O vento varre a campina,
+Rebenta a seca de novo;";"Leandro Gomes de Barros";"1865–1918";"A seca do Ceará, folheto de cordel";"Paraibano de Pombal, pioneiro do cordel. Vivia de escrever e vender os próprios folhetos; Ariano Suassuna levou uma história dele para o Auto da Compadecida.";"natureza, revolta, vento";"Brasileiros";"";""
+"jdr1";"Eu amo a rua. Esse sentimento de natureza toda íntima não vos seria revelado por mim se não julgasse, e razões não tivesse para julgar, que este amor assim absoluto e assim exagerado é partilhado por todos vós.";"João do Rio";"1881–1921";"A alma encantadora das ruas, 1908";"Carioca, cronista e repórter que circulava das festas da elite aos morros e becos. Um dos pioneiros da reportagem no Brasil.";"cidade, amor";"Brasileiros";"";""
+"jdr2";"A rua nasce, como o homem, do soluço, do espasmo. Há suor humano na argamassa do seu calçamento.";"João do Rio";"1881–1921";"A alma encantadora das ruas, 1908";"Carioca, cronista e repórter que circulava das festas da elite aos morros e becos. Um dos pioneiros da reportagem no Brasil.";"cidade, pedra";"Brasileiros";"";""
+"lima";"Entretanto, não me agasto, minha vida será sempre cheia desse desgosto e ele far-me-á grande.";"Lima Barreto";"1881–1922";"Diário íntimo";"Carioca, neto de pessoas escravizadas, funcionário público. Criticou a República e o racismo e foi pouco reconhecido em vida.";"revolta, pergunta, cidade";"Brasileiros";"";""
+"gd2";"Meu canto de morte,
+Guerreiros, ouvi:
+Sou filho das selvas,
+Nas selvas cresci;
+Guerreiros, descendo
+Da tribo Tupi.";"Gonçalves Dias";"1823–1864";"I-Juca-Pirama, 1851";"Maranhense. Escreveu a Canção do Exílio estudando em Coimbra. Morreu num naufrágio quase à vista da costa do Maranhão.";"natureza, mudança, revolta";"Brasileiros";"";""
+"graciliano";"— Fabiano, você é um homem, exclamou em voz alta.
+[...]
+— Você é um bicho, Fabiano.";"Graciliano Ramos";"1892–1953";"Vidas secas, 1938";"Alagoano, foi prefeito de Palmeira dos Índios. Escreveu Vidas secas logo depois de sair da prisão política.";"pergunta, pedra, natureza";"Brasileiros";"";""
+"kilkerry";"É o silêncio, é o cigarro e a vela acesa.";"Pedro Kilkerry";"1885–1917";"É o silêncio...";"Baiano do Recôncavo, simbolista que quase não publicou em vida. Foi redescoberto décadas depois por Augusto de Campos.";"silêncio, noite";"Brasileiros";"";""
+"cs2";"Artista? Pode lá ser isso se tu és d'África...";"Cruz e Sousa";"1861–1898";"Emparedado, em Evocações, 1898";"Catarinense, filho de pais escravizados. Chamado de ""Cisne Negro"", é o grande nome do simbolismo no Brasil.";"revolta, pedra, pergunta";"Brasileiros";"";""
+"ca2";"Deus! ó Deus! onde estás que não respondes?
+Em que mundo, em qu'estrela tu t'escondes
+Embuçado nos céus?";"Castro Alves";"1847–1871";"Vozes d'África, 1868";"Baiano, conhecido como ""poeta dos escravos"" pela poesia abolicionista. Morreu aos 24 anos.";"revolta, pergunta, noite";"Brasileiros";"";""
+"az2";"Adeus, meus sonhos, eu pranteio e morro!
+Não levo da existência uma saudade!";"Álvares de Azevedo";"1831–1852";"Adeus, meus sonhos!, em Lira dos Vinte Anos, 1853";"Paulista, ultrarromântico, estudante de Direito. Morreu aos 20 anos; quase toda a obra saiu depois.";"sonho, saudade";"Brasileiros";"";""
+"mf2";"Mesquinho e humilde livro é este que vos apresento, leitor. Sei que passará entre o indiferentismo glacial de uns e o riso mofador de outros, e ainda assim o dou a lume.";"Maria Firmina dos Reis";"1822–1917";"Úrsula, 1859 (prólogo)";"Maranhense, mulher negra, professora e musicista. Úrsula é um dos primeiros romances escritos por uma mulher no Brasil e denuncia a escravidão.";"revolta, pergunta";"Brasileiras";"";""
+"au4";"Não sei que paz imensa
+Envolve a Natureza,
+Nessa hora de tristeza,
+De dor e de pesar.";"Auta de Souza";"1876–1901";"Ao cair da noite, em Horto, 1900";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"noite, silêncio, natureza";"Brasileiras";"";""
+"au5";"Ah! como a Noite encanta!
+Parece um Santuário,
+Com o lindo lampadário
+De estrelas que ela tem!";"Auta de Souza";"1876–1901";"Ao cair da noite, em Horto, 1900";"Potiguar de Macaíba, mulher negra, órfã muito cedo. Publicou um só livro, Horto, com prefácio de Bilac, e morreu de tuberculose aos 24 anos.";"noite, sonho, janela";"Brasileiras";"";""
+"chiquinha";"Ó abre alas!
+Que eu quero passar
+Eu sou da lira
+Não posso negar";"Chiquinha Gonzaga";"1847–1935";"Ó abre alas, 1899";"Carioca, compositora e a primeira mulher a reger uma orquestra no Brasil. Largou o casamento para viver de música e foi renegada pela família.";"riso, cidade, mudança";"Brasileiras";"";""
+"delfina";"Vinte vezes a lua prateada
+Inteiro rosto seu mostrado havia,";"Delfina Benigna da Cunha";"1791–1857";"Poesias oferecidas às senhoras rio-grandenses, 1834";"Gaúcha de São José do Norte, cega desde bebê por varíola. Seu livro foi o primeiro publicado no Rio Grande do Sul.";"noite, pergunta, saudade";"Brasileiras";"";""
+"tab";"Não sou nada.
+Nunca serei nada.
+Não posso querer ser nada.
+À parte isso, tenho em mim todos os sonhos do mundo.";"Álvaro de Campos (Fernando Pessoa)";"1888–1935";"Tabacaria, 1928";"Heterônimo de Pessoa: engenheiro naval, poeta das máquinas, das cidades e do excesso. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"sonho, pergunta, janela, cidade";"Portugal";"";""
+"autopsi";"O poeta é um fingidor.
+Finge tão completamente
+Que chega a fingir que é dor
+A dor que deveras sente.";"Fernando Pessoa";"1888–1935";"Autopsicografia, 1932";"Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"pergunta, silêncio";"Portugal";"";""
+"marport";"Ó mar salgado, quanto do teu sal
+São lágrimas de Portugal!";"Fernando Pessoa";"1888–1935";"Mar Português, em Mensagem, 1934";"Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"mar, saudade";"Portugal";"";""
+"reis1";"Para ser grande, sê inteiro: nada
+Teu exagera ou exclui.
+Sê todo em cada coisa. Põe quanto és
+No mínimo que fazes.
+Assim em cada lago a lua toda
+Brilha, porque alta vive.";"Ricardo Reis (Fernando Pessoa)";"1888–1935";"ode, 1933";"Heterônimo de Pessoa: médico que escreve odes à maneira dos antigos romanos. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"silêncio, natureza, noite";"Portugal";"";""
+"reis2";"Quer pouco: terás tudo.
+Quer nada: serás livre.";"Ricardo Reis (Fernando Pessoa)";"1888–1935";"ode";"Heterônimo de Pessoa: médico que escreve odes à maneira dos antigos romanos. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"silêncio, mudança";"Portugal";"";""
+"caeiro1";"Ser poeta não é uma ambição minha
+É a minha maneira de estar sozinho.";"Alberto Caeiro (Fernando Pessoa)";"1888–1935";"O Guardador de Rebanhos";"O heterônimo ""mestre"" de Pessoa: um poeta do campo que só acreditava no que via. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"silêncio, natureza";"Portugal";"";""
+"caeiro2";"Está alta no céu a lua e é primavera.
+Penso em ti e dentro de mim estou completo.";"Alberto Caeiro (Fernando Pessoa)";"1888–1935";"O Pastor Amoroso";"O heterônimo ""mestre"" de Pessoa: um poeta do campo que só acreditava no que via. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"amor, noite, natureza";"Portugal";"";""
+"caeiro3";"Um dia de chuva é tão belo como um dia de sol.
+Ambos existem; cada um como é.";"Alberto Caeiro (Fernando Pessoa)";"1888–1935";"Poemas Inconjuntos";"O heterônimo ""mestre"" de Pessoa: um poeta do campo que só acreditava no que via. Lisboeta criado em Durban, na África do Sul. Inventou dezenas de outros poetas, os heterônimos, e em vida publicou um só livro em português, Mensagem.";"natureza, orvalho, silêncio";"Portugal";"";""
+"fe2";"Eu quero amar, amar perdidamente!
+Amar só por amar: Aqui... além...
+Mais Este e Aquele, o Outro e toda a gente...
+Amar! Amar! E não amar ninguém!";"Florbela Espanca";"1894–1930";"Amar!, em Charneca em Flor, 1931";"Portuguesa de Vila Viçosa, uma das primeiras mulheres a cursar Direito em Lisboa. Escreveu sonetos sobre desejo e solidão sem pedir licença.";"amor, sonho";"Portugal";"";""
+"sac1";"Eu não sou eu nem sou o outro,
+Sou qualquer coisa de intermédio:
+Pilar da ponte de tédio
+Que vai de mim para o Outro.";"Mário de Sá-Carneiro";"1890–1916";"7, em Indícios de Oiro";"Lisboeta, amigo íntimo de Pessoa e cofundador da revista Orpheu. Morreu em Paris aos 25 anos.";"pergunta, silêncio";"Portugal";"";""
+"sac2";"Perdi-me dentro de mim
+Porque eu era labirinto,
+E hoje, quando me sinto,
+É com saudades de mim.";"Mário de Sá-Carneiro";"1890–1916";"Dispersão, 1914";"Lisboeta, amigo íntimo de Pessoa e cofundador da revista Orpheu. Morreu em Paris aos 25 anos.";"saudade, pergunta";"Portugal";"";""
+"cesario";"Nas nossas ruas, ao anoitecer,
+Há tal soturnidade, há tal melancolia,
+Que as sombras, o bulício, o Tejo, a maresia
+Despertam-me um desejo absurdo de sofrer.";"Cesário Verde";"1855–1886";"O Sentimento dum Ocidental, 1880";"Lisboeta, trabalhava no comércio de ferragens da família e escrevia nas horas vagas. Morreu de tuberculose aos 31; o livro só saiu depois.";"cidade, noite, mar";"Portugal";"";""
+"violante";"Se apartada do corpo a doce vida,
+Domina em seu lugar a dura morte,
+De que nasce tardar-me tanto a morte
+Se ausente da alma estou, que me dá vida?";"Sóror Violante do Céu";"1607–1693";"soneto, em Rimas Várias, 1646";"Freira dominicana de Lisboa, uma das poetas mais lidas do seu tempo. Escrevia em português e em espanhol.";"amor, saudade, pergunta";"Portugal";"";""
+"caminha";"Águas são muitas; infindas. E em tal maneira é graciosa que, querendo-a aproveitar, dar-se-á nela tudo, por bem das águas que tem.";"Pero Vaz de Caminha";"c. 1450–1500";"Carta a el-rei D. Manuel, 1500";"Escrivão da frota de Cabral. Sua carta é o primeiro texto escrito sobre a terra que viraria Brasil; morreu meses depois, em Calicute, na Índia.";"natureza, mar, mudança";"Portugal";"";""
+"camoes1";"Amor é fogo que arde sem se ver,
+é ferida que dói, e não se sente;
+é um contentamento descontente,
+é dor que desatina sem doer.";"Luís de Camões";"c. 1524–1580";"soneto, em Rimas, 1598";"Soldado e poeta, perdeu um olho em combate e, diz a tradição, salvou Os Lusíadas a nado num naufrágio.";"amor, pergunta";"Portugal";"";""
+"camoes2";"Alma minha gentil, que te partiste
+Tão cedo desta vida descontente,
+Repousa lá no céu eternamente
+E viva eu cá na terra sempre triste.";"Luís de Camões";"c. 1524–1580";"soneto, em Rimas, 1595";"Soldado e poeta, perdeu um olho em combate e, diz a tradição, salvou Os Lusíadas a nado num naufrágio.";"saudade, amor";"Portugal";"";""
+"bocage";"Liberdade, onde estás? Quem te demora?
+Quem faz que o teu influxo em nós não caia?";"Bocage";"1765–1805";"soneto";"Setubalense, satírico e boêmio. Foi preso e entregue à Inquisição por causa dos versos e das ideias.";"revolta, pergunta";"Portugal";"";""
+"vieira";"Isto suposto, quero hoje, à imitação de Santo Antônio, voltar-me da terra ao mar, e já que os homens se não aproveitam, pregar aos peixes.";"Padre Antônio Vieira";"1608–1697";"Sermão de Santo Antônio aos Peixes, 1654";"Jesuíta nascido em Lisboa e criado na Bahia. Defendeu os povos indígenas, enfrentou a Inquisição e foi o maior orador da língua.";"mar, revolta, riso";"Portugal";"";""
+"garrett";"Este inferno de amar — como eu amo!
+Quem mo pôs aqui n'alma... quem foi?";"Almeida Garrett";"1799–1854";"Folhas Caídas, 1853";"Portuense, liberal, duas vezes exilado. Ajudou a trazer o romantismo para Portugal.";"amor, pergunta";"Portugal";"";""
+"pessanha";"Imagens que passais pela retina
+Dos meus olhos, por que não vos fixais?
+Que passais como a água cristalina
+Por uma fonte para nunca mais!...";"Camilo Pessanha";"1867–1926";"Clepsidra, 1920";"Nascido em Coimbra, viveu mais de trinta anos em Macau, na China. Publicou um único livro e virou o grande nome do simbolismo português.";"saudade, mudança, janela";"Portugal";"";""
+"antero";"Na mão de Deus, na sua mão direita,
+Descansou afinal meu coração.
+Do palácio encantado da Ilusão
+Desci a passo e passo a escada estreita.";"Antero de Quental";"1842–1891";"Na mão de Deus, em Sonetos, 1886";"Açoriano de Ponta Delgada, líder da geração que agitou Coimbra. Poeta-filósofo dos sonetos.";"silêncio, pergunta";"Portugal";"";""
+"costa";"Vi-te passar, longe de mim, distante,
+Como uma estátua de ébano ambulante;
+Ias de luto, doce, tutinegra,
+E o teu aspecto pesaroso e triste
+Prendeu minha alma, sedutora negra;";"Caetano da Costa Alegre";"1864–1890";"Visão, em Versos";"Nascido em São Tomé, foi jovem para Lisboa estudar medicina. Morreu de tuberculose aos 25; é o primeiro grande poeta são-tomense.";"amor, saudade";"África";"";""
+"rosalia";"Adiós, ríos; adiós, fontes;
+adiós, regatos pequenos;
+adiós, vista dos meus ollos:
+non sei cando nos veremos.";"Rosalía de Castro";"1837–1885";"Cantares gallegos, 1863 (original em galego)";"Galega, publicou o primeiro livro inteiro em língua galega. Cantou a dor das famílias separadas pela emigração.";"saudade, natureza, mar";"Mundo";"";""
+"safo";"Uns dizem que é um exército de cavaleiros,
+outros de soldados, outros de navios,
+a coisa mais bela sobre a terra negra;
+eu digo que é aquilo que se ama.";"Safo de Lesbos";"séc. VII a.C.";"fragmento 16, tradução livre";"Poeta grega da ilha de Lesbos, chamada pelos antigos de ""a décima musa"". De sua obra restaram quase só fragmentos.";"amor, mar";"Mundo";"";""
+"sorjuana";"Homens néscios que acusais
+a mulher sem razão,
+sem ver que sois a ocasião
+daquilo mesmo que culpais:";"Sor Juana Inés de la Cruz";"1648–1695";"Redondilhas, tradução livre";"Mexicana, freira e a maior poeta do barroco americano. Tinha uma biblioteca de milhares de livros até ser obrigada a se desfazer dela.";"revolta, riso";"Mundo";"";""
+"dick1";"A esperança é a coisa com penas
+que pousa na alma
+e canta a melodia sem palavras
+e nunca para, nunca.";"Emily Dickinson";"1830–1886";"poema 254, tradução livre";"Viveu quase reclusa em Amherst, nos Estados Unidos. Escreveu perto de 1.800 poemas e publicou pouquíssimos em vida.";"sonho, vento, silêncio";"Mundo";"";""
+"dick2";"Não sou Ninguém! E você, quem é?
+Você também é Ninguém?";"Emily Dickinson";"1830–1886";"poema 288, tradução livre";"Viveu quase reclusa em Amherst, nos Estados Unidos. Escreveu perto de 1.800 poemas e publicou pouquíssimos em vida.";"riso, pergunta";"Mundo";"";""
+"dick3";"Diga toda a verdade, mas diga de viés:
+o sucesso mora no rodeio.";"Emily Dickinson";"1830–1886";"poema 1129, tradução livre";"Viveu quase reclusa em Amherst, nos Estados Unidos. Escreveu perto de 1.800 poemas e publicou pouquíssimos em vida.";"pergunta, silêncio";"Mundo";"";""
+"ebronte";"Não é covarde a minha alma,
+nem treme na esfera do mundo agitada por tempestades.";"Emily Brontë";"1818–1848";"No coward soul is mine, 1846, tradução livre";"Inglesa de Yorkshire, autora de O Morro dos Ventos Uivantes. Morreu aos 30 anos.";"revolta, vento";"Mundo";"";""
+"cbronte";"Não sou um pássaro; e nenhuma rede me prende: sou um ser humano livre, com vontade independente.";"Charlotte Brontë";"1816–1855";"Jane Eyre, 1847, tradução livre";"Irmã mais velha de Emily. Publicou Jane Eyre com nome de homem, Currer Bell.";"revolta, mudança";"Mundo";"";""
+"rossetti";"Quem já viu o vento?
+Nem eu nem você:
+mas quando as folhas tremem penduradas
+é o vento passando.";"Christina Rossetti";"1830–1894";"Sing-Song, 1872, tradução livre";"Poeta inglesa de família italiana. Escreveu muito para crianças e também sobre fé e desejo.";"vento, natureza, pergunta";"Mundo";"";""
+"woolf";"Uma mulher precisa ter dinheiro e um teto todo seu se quiser escrever ficção.";"Virginia Woolf";"1882–1941";"Um teto todo seu, 1929, tradução livre";"Londrina, romancista e editora. Mudou o romance moderno com Mrs. Dalloway e Orlando.";"revolta, cidade, mudança";"Mundo";"";""
+"storni";"Tu me queres alva,
+me queres de espumas,
+me queres de nácar.";"Alfonsina Storni";"1892–1938";"Tú me quieres blanca, 1918, tradução livre";"Argentina nascida na Suíça, professora e jornalista. Criou sozinha o filho numa época que não perdoava isso.";"revolta, amor, mar";"Mundo";"";""
+"komachi1";"Pensando nele
+adormeci, e ele veio.
+Se eu soubesse que era sonho
+não teria acordado.";"Ono no Komachi";"séc. IX";"waka, tradução livre";"Poeta da corte de Heian, no Japão, lendária pela beleza e pelo talento. Uma das seis grandes vozes do waka, o poema curto clássico.";"sonho, amor, noite";"Mundo";"";""
+"komachi2";"A cor das flores
+desbotou, em vão,
+enquanto eu olhava a chuva longa
+pensando na vida que passa.";"Ono no Komachi";"séc. IX";"waka, tradução livre";"Poeta da corte de Heian, no Japão, lendária pela beleza e pelo talento. Uma das seis grandes vozes do waka, o poema curto clássico.";"orvalho, saudade, mudança";"Mundo";"";""
+"shonagon";"Na primavera, a aurora. Aos poucos o alto dos montes vai clareando, e nuvens arroxeadas se alongam no céu.";"Sei Shōnagon";"c. 966–c. 1025";"O Livro do Travesseiro, tradução livre";"Dama da corte de Heian, no Japão. Seu livro de listas, implicâncias e encantos parece um diário escrito há mil anos.";"natureza, janela, silêncio";"Mundo";"";""
+"austen";"Afinal, declaro que não há prazer como o da leitura!";"Jane Austen";"1775–1817";"Orgulho e Preconceito, 1813 (fala de Caroline Bingley), tradução livre";"Inglesa, publicou os romances sem assinar o próprio nome. Morreu aos 41 anos.";"riso";"Mundo";"";""
+"mshelley";"Cuidado; pois não tenho medo, e por isso sou poderoso.";"Mary Shelley";"1797–1851";"Frankenstein, 1818, tradução livre";"Inglesa, começou Frankenstein aos 18 anos, numa aposta de histórias de fantasmas numa noite de chuva na Suíça.";"noite, revolta";"Mundo";"";""
+"alcott";"Não tenho medo de tempestades, porque estou aprendendo a conduzir meu barco.";"Louisa May Alcott";"1832–1888";"Mulherzinhas, 1868, tradução livre";"Americana, sustentou a família escrevendo. Foi abolicionista e lutou pelo voto das mulheres.";"mar, mudança, vento";"Mundo";"";""
+"mariefr";"Bela amiga, assim é conosco:
+nem vós sem mim, nem eu sem vós.";"Marie de France";"séc. XII";"Chèvrefeuille, tradução livre";"A primeira poeta conhecida a escrever em francês. Viveu na Inglaterra e quase nada se sabe de sua vida.";"amor, natureza";"Mundo";"";""
+"annefrank";"Apesar de tudo, ainda acredito que as pessoas são realmente boas de coração.";"Anne Frank";"1929–1945";"Diário, 15 de julho de 1944, tradução livre";"Menina alemã de família judia. Escreveu o diário escondida em Amsterdã durante a ocupação nazista e morreu num campo de concentração aos 15 anos.";"sonho, pergunta, janela";"Mundo";"";""
+"whitman";"Eu me contradigo?
+Muito bem, então me contradigo
+(sou vasto, contenho multidões).";"Walt Whitman";"1819–1892";"Canção de mim mesmo, 1855, tradução livre";"Nova-iorquino, tipógrafo e enfermeiro voluntário na Guerra Civil. Reescreveu a vida inteira um só livro, Folhas de Relva.";"pergunta, riso, cidade";"Mundo";"";""
+"rilke";"Tenha paciência com tudo o que não está resolvido no seu coração e tente amar as próprias perguntas.";"Rainer Maria Rilke";"1875–1926";"Cartas a um jovem poeta, tradução livre";"Nascido em Praga, viveu viajando pela Europa e foi secretário do escultor Rodin.";"pergunta, amor, silêncio";"Mundo";"";""
+"tagore";"Se você chora quando perde o sol, perde também as estrelas.";"Rabindranath Tagore";"1861–1941";"Pássaros perdidos, 1916, tradução livre";"Bengali, o primeiro escritor de fora da Europa a ganhar o Nobel de Literatura. Compôs os hinos da Índia e de Bangladesh.";"noite, sonho, saudade";"Mundo";"";""
+"gibran";"Seus filhos não são seus filhos.
+São os filhos e as filhas da ânsia da vida por si mesma.";"Khalil Gibran";"1883–1931";"O Profeta, 1923, tradução livre";"Libanês que emigrou criança para Boston. Poeta e pintor.";"amor, mudança";"Mundo";"";""
+"laotse";"A jornada de mil léguas começa sob os pés.";"Lao Tsé";"séc. VI a.C. (tradição)";"Tao Te Ching, 64, tradução livre";"Sábio chinês semilendário a quem se atribui o Tao Te Ching, o livro do caminho.";"mudança, silêncio, pedra";"Mundo";"";""
+"zhuangzi";"Certa vez, Zhuang Zhou sonhou que era uma borboleta. Ao acordar, não sabia se era Zhou que tinha sonhado ser borboleta, ou uma borboleta que sonhava ser Zhou.";"Zhuangzi";"séc. IV a.C.";"Zhuangzi, cap. 2, tradução livre";"Pensador taoista chinês, mestre do humor e do paradoxo.";"sonho, pergunta, riso";"Mundo";"";""
+"heraclito";"Não se pode entrar duas vezes no mesmo rio.";"Heráclito de Éfeso";"c. 535–c. 475 a.C.";"fragmento, na tradição de Platão e Plutarco, tradução livre";"Filósofo grego chamado de ""o obscuro"". Para ele, tudo flui.";"mudança, pergunta, natureza";"Mundo";"";""
+"rimbaud";"Eu é um outro.";"Arthur Rimbaud";"1854–1891";"carta, 1871, tradução livre";"Francês, escreveu toda a obra antes dos 21 anos. Depois largou a poesia e foi comerciar na África.";"pergunta, mudança";"Mundo";"";""
+"baudelaire";"É preciso estar sempre embriagado. [...] De vinho, de poesia ou de virtude, como quiser. Mas embriaguem-se.";"Charles Baudelaire";"1821–1867";"Pequenos poemas em prosa, tradução livre";"Parisiense. Seu livro As Flores do Mal foi processado por ofensa à moral pública.";"riso, cidade, noite";"Mundo";"";""
+"lorca";"Verde que te quero verde.
+Verde vento. Verdes ramos.";"Federico García Lorca";"1898–1936";"Romance sonâmbulo, 1928, tradução livre";"Andaluz, poeta e dramaturgo. Foi assassinado no começo da Guerra Civil Espanhola.";"vento, natureza, amor";"Mundo";"";""
+"amachado";"Caminhante, não há caminho,
+faz-se caminho ao andar.";"Antonio Machado";"1875–1939";"Campos de Castilla, tradução livre";"Sevilhano, professor de francês em cidades pequenas de Castela. Morreu exilado na França, fugindo da guerra.";"mudança, pedra";"Mundo";"";""
+"kafka";"Um livro tem de ser o machado para o mar congelado dentro de nós.";"Franz Kafka";"1883–1924";"carta a Oskar Pollak, 1904, tradução livre";"Nascido em Praga, trabalhava numa companhia de seguros e escrevia à noite. Pediu que queimassem seus manuscritos; o amigo não obedeceu.";"mar, mudança, revolta";"Mundo";"";""
+"shakespeare";"Somos feitos da mesma matéria
+de que são feitos os sonhos.";"William Shakespeare";"1564–1616";"A Tempestade, tradução livre";"Ator e dramaturgo de Stratford. Escreveu cerca de 39 peças e 154 sonetos.";"sonho, noite";"Mundo";"";""
+"wilde";"Estamos todos na sarjeta, mas alguns de nós estão olhando as estrelas.";"Oscar Wilde";"1854–1900";"O Leque de Lady Windermere, 1892, tradução livre";"Irlandês, o espírito mais afiado de Londres. Foi preso por ser homossexual e morreu pobre em Paris.";"noite, cidade, sonho";"Mundo";"";""
+"cervantes";"A liberdade, Sancho, é um dos dons mais preciosos que aos homens deram os céus.";"Miguel de Cervantes";"1547–1616";"Dom Quixote, parte II, 1615, tradução livre";"Soldado ferido na batalha de Lepanto, passou cinco anos cativo em Argel antes de escrever o Quixote.";"revolta, mudança";"Mundo";"";""
+"dostoievski";"A beleza salvará o mundo.";"Fiódor Dostoiévski";"1821–1881";"O Idiota, 1869, tradução livre";"Russo, foi condenado à morte e perdoado diante do pelotão. Passou anos em trabalhos forçados na Sibéria.";"sonho, mudança";"Mundo";"";""
+"dario";"Juventude, divino tesouro,
+já te vais para não voltar!";"Rubén Darío";"1867–1916";"Canção de outono em primavera, 1905, tradução livre";"Nicaraguense, renovou a poesia em espanhol com o modernismo.";"saudade, mudança";"Mundo";"";""
+"h7";"Doente em viagem —
+meus sonhos vagueiam
+por campos secos.";"Matsuo Bashō";"1644–1694";"último haicai, 1694, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"sonho, natureza, mudança";"Haicais";"";""
+"h8";"Este caminho —
+ninguém mais passa por ele.
+Tarde de outono.";"Matsuo Bashō";"1644–1694";"haicai, 1694, tradução livre";"Mestre do haicai, filho de samurai de baixa patente. Viajou a pé pelo Japão e transformou a viagem em poesia.";"silêncio, natureza, saudade";"Haicais";"";""
+"h9";"Não bata nela!
+A mosca torce as mãos,
+torce os pés.";"Kobayashi Issa";"1763–1828";"haicai, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"riso, natureza";"Haicais";"";""
+"h10";"Pardalzinho,
+sai, sai da frente,
+lá vem o Senhor Cavalo!";"Kobayashi Issa";"1763–1828";"haicai, tradução livre";"Perdeu a mãe aos três anos e quase todos os filhos. Mesmo assim escreveu milhares de haicais ternos e engraçados sobre bichos pequenos.";"riso, cidade";"Haicais";"";""
+"h11";"Mar de primavera —
+o dia inteiro subindo e descendo,
+subindo e descendo.";"Yosa Buson";"1716–1784";"haicai, tradução livre";"Poeta e pintor. Seus haicais parecem pinturas: cor, luz e espaço em poucas sílabas.";"mar, silêncio";"Haicais";"";""
+"h12";"Mordo um caqui —
+tocam os sinos
+de Hōryū-ji.";"Masaoka Shiki";"1867–1902";"haicai, 1895, tradução livre";"Renovou o haicai e deu esse nome à forma. Nos últimos anos escrevia deitado, doente de tuberculose.";"natureza, silêncio";"Haicais";"";""
+"h13";"Manhã de neve —
+dois, dois, dois... as marcas
+dos tamancos.";"Den Sute-jo";"1633–1698";"haicai, tradução livre";"Poeta japonesa que, segundo a tradição, escreveu este haicai aos seis anos. Viúva, tornou-se monja budista.";"riso, natureza";"Haicais";"";""
+"h14";"Caçador de libélulas —
+até onde terá ido
+hoje?";"Fukuda Chiyo-ni";"1703–1775";"haicai atribuído, tradução livre";"Poeta de Kaga, uma das grandes mulheres do haicai. Escrevia desde menina e mais tarde se fez monja budista.";"saudade, natureza";"Haicais";"";""
+"marcelino";"";"Marcelino Freire";"1967–";"Contos Negreiros (2005), Angu de Sangue (2000), Nossos Ossos (2013)";"Pernambucano de Sertânia, vive em São Paulo desde 1991. Contos Negreiros ganhou o Jabuti em 2006, Nossos Ossos o Prêmio Machado de Assis; criou a Balada Literária.";"revolta, cidade, riso";"Brasileiros";"sim";"Pedir ao autor um trecho curto e a autorização para imprimir."
+"tamara";"";"Tamara Klink";"1997–";"Mil Milhas (2021), Um Mundo em Poucas Linhas (2021), Nós (2023), Bom dia, Inverno (2026)";"Velejadora e escritora. Cruzou o Atlântico sozinha e foi a primeira mulher a passar um inverno sozinha no gelo do Ártico, num barco de 10 metros.";"mar, sonho, silêncio";"Brasileiras";"sim";"Sugestão para pedir autorização: ""Sonhos são coisas perigosas. A gente não decide tê-los, nem define como serão."" (citado como de Mil Milhas; conferir no livro)"
