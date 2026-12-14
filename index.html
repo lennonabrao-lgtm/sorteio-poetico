@@ -4,6 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sorteio poético</title>
+<meta name="apple-mobile-web-app-title" content="Poesia">
+<meta name="application-name" content="Poesia">
 <meta name="claude:search" content="Máquina de poemas para intervenção poética: a pessoa responde um quiz curto sobre si ou sorteia direto, recebe um trecho de literatura em domínio público com uma nota breve sobre quem escreveu, e o app imprime como texto numa impressora térmica de cupom de 58 mm via RawBT ou Bluetooth. Tem acervo de autoras e autores brasileiros, poesia portuguesa e haikais japoneses, e permite adicionar textos. Visual de cupom fiscal sobre fundo azul-cobalto; funciona offline instalado no celular.">
 <meta name="theme-color" content="#2337c6">
 <link rel="manifest" href="manifest.webmanifest">
@@ -277,7 +279,8 @@ function escpos(L,cp){
   for(const l of L){
     const st=l.st;
     b.push(0x1B,0x45,st.b?1:0,0x1B,0x2D,st.u?2:0,0x1D,0x42,st.i?1:0,0x1D,0x21,ZB[st.z||"n"]||0);
-    b.push(...enc(fmt(l),cp),0x0A);
+    if(l.c&&!st.i)b.push(0x1B,0x61,1,...enc(l.t.trim(),cp),0x0A,0x1B,0x61,0);
+    else b.push(...enc(fmt(l),cp),0x0A);
   }
   b.push(0x1B,0x45,0,0x1B,0x2D,0,0x1D,0x42,0,0x1D,0x21,0);if(+cfg.feed)b.push(0x1B,0x64,+cfg.feed);
   return new Uint8Array(b);

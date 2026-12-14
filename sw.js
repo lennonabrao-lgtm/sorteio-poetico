@@ -1,7 +1,7 @@
 // Guarda o app no celular para funcionar sem internet.
 // Com internet: busca sempre a versão nova do app e do acervo.
 // Sem internet: usa a cópia guardada.
-const V = "sorteio-v7";
+const V = "sorteio-v8";
 const FILES = ["./", "index.html", "manifest.webmanifest", "icon-192.png", "icon-512.png", "acervo.csv"];
 
 self.addEventListener("install", e => {

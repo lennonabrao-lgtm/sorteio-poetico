@@ -1,6 +1,6 @@
 {
   "name": "Sorteio poético",
-  "short_name": "Sorteio",
+  "short_name": "Poesia",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
